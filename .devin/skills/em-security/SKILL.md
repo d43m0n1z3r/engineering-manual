@@ -14,7 +14,7 @@ Run security work under the Engineering Manual (phase 06 and embedded
 security tasks in other phases).
 
 Setup tokens: `{MANUAL}` = Engineering Manual root (`.` inside the manual
-repo), `{LEDGER}` = project ledger directory.
+repo), `{LEDGER}` = project ledger directory. If `{MANUAL}`/`{LEDGER}` appear literally, this copy was installed without token substitution (e.g. via `npx skills add` or a plugin). Locate the Engineering Manual checkout (a directory containing `manifest.json` and `AGENTS.md`), or run `python3 <manual>/scripts/init_project.py <project> --with-skills` to install substituted copies, then restart the skill.
 
 1. Read `{MANUAL}/AGENTS.md`, `{MANUAL}/workflow/phases/06-security/README.md`
    and the A–E companion files, the relevant task cards `P06-T01..T13`, and

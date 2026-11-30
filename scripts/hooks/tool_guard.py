@@ -19,11 +19,18 @@ Output: a JSON decision on stdout — {"decision": "block", "reason": ...} or
 {"decision": "allow"}. Exit code is always 0 so the hook never crashes the
 agent loop; wire it per your tool's hook documentation (examples in
 agents/tooling-governance.md).
+
+Formats (`--format`, env TOOL_GUARD_FORMAT, default "generic"):
+- generic: {"decision": "block"|"allow", ...} — Devin and simple harnesses.
+- claude:  Claude Code PreToolUse shape —
+  {"hookSpecificOutput": {"hookEventName": "PreToolUse",
+   "permissionDecision": "deny"|"allow", "permissionDecisionReason": ...}}.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 
@@ -116,10 +123,37 @@ def file_paths(tool_input: dict) -> list[str]:
     return paths
 
 
+def emit(decision: str, reason: str = "", tool: str = "", fmt: str = "generic") -> None:
+    if fmt == "claude":
+        out = {
+            "hookSpecificOutput": {
+                "hookEventName": "PreToolUse",
+                "permissionDecision": "deny" if decision == "block" else "allow",
+            }
+        }
+        if reason:
+            out["hookSpecificOutput"]["permissionDecisionReason"] = reason
+    else:
+        out = {"decision": decision}
+        if reason:
+            out["reason"] = reason
+        if tool:
+            out["tool"] = tool
+    print(json.dumps(out))
+
+
 def main() -> int:
+    fmt = "generic"
+    args = sys.argv[1:]
+    if "--format" in args:
+        fmt = args[args.index("--format") + 1]
+    elif os.environ.get("TOOL_GUARD_FORMAT"):
+        fmt = os.environ["TOOL_GUARD_FORMAT"]
+    fmt = fmt.lower()
+
     raw = sys.stdin.read()
     if not raw.strip():
-        print(json.dumps({"decision": "allow"}))
+        emit("allow", fmt=fmt)
         return 0
 
     try:
@@ -153,13 +187,14 @@ def main() -> int:
     uniq = [r for r in reasons if not (r in seen or seen.add(r))]
 
     if uniq:
-        print(json.dumps({
-            "decision": "block",
-            "reason": "; ".join(uniq) + " — see core/01-non-negotiables.md (NN-03/NN-04)",
-            "tool": tool_name,
-        }))
+        emit(
+            "block",
+            "; ".join(uniq) + " — see core/01-non-negotiables.md (NN-03/NN-04)",
+            tool_name,
+            fmt,
+        )
     else:
-        print(json.dumps({"decision": "allow"}))
+        emit("allow", fmt=fmt)
     return 0
 
 

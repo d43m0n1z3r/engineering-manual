@@ -11,6 +11,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-11-30
+
+### Added
+
+- **Multi-harness agent install**: `init_project.py` gains `--with-skills`
+  and `--harnesses` to install the `em-*` skills beyond Devin —
+  `.agents/skills/` (Codex, Cursor, Cline, OpenCode, Zed, and other
+  Agent-Skills-compatible tools), `.claude/skills/` (Claude Code, with
+  `allowed-tools` mapped to Claude tool names), and `.devin/skills/`
+  (Devin, unchanged). The generic `.agents/skills` target omits
+  `allowed-tools` per the Agent Skills spec.
+- **Managed `AGENTS.md` governance block**: `agent-install/AGENTS.md.tmpl`
+  is installed into projects as a delimited `em` block (idempotent
+  upsert that preserves existing content), giving any agent that reads
+  `AGENTS.md` the manual's operating procedure. Pointer files are also
+  written for GitHub Copilot (`.github/copilot-instructions.md`) and
+  Gemini CLI (`GEMINI.md`) when absent. Controlled by
+  `--with-agent-instructions` / `--no-agent-instructions`; on by default
+  when skills are installed.
+- `--with-devin-skills` retained as a devin-only alias.
+- **Claude Code plugin packaging**: `.claude-plugin/plugin.json` +
+  `marketplace.json` expose the `em-*` skills via
+  `/plugin marketplace add <repo>`; `plugin.json` points `skills` at the
+  canonical `.devin/skills/` sources. The skills CLI also discovers them
+  (`npx skills add <repo>`).
+- **Unsubstituted-token fallback**: all six `em-*` skills now explain how to
+  resolve literal `{MANUAL}`/`{LEDGER}` tokens when installed without
+  `init_project.py` (skills CLI, plugin, manual copy).
+- **`tool_guard.py --format claude`** (or `TOOL_GUARD_FORMAT=claude`): emits
+  the native Claude Code `PreToolUse` `permissionDecision` contract, so the
+  NN-03/NN-04 guard actually blocks under Claude Code hooks.
+- **Process evals**: `scripts/run_evals.py` — 19 deterministic checks across
+  8 scenarios (ledger validity, readiness gating, evidence requirements,
+  gate dossiers, task schema, multi-harness installs, AGENTS.md idempotency,
+  tool guard) with a scorecard; documented in `evals/README.md` along with
+  behavioral (agent-in-the-loop) eval guidance.
+- **`QUICKSTART.md`**: five-minute install-and-run guide covering every
+  supported agent harness, the skills CLI/plugin path, verification steps,
+  and optional `tool_guard` wiring.
+
 ## [1.4.1] - 2026-11-30
 
 ### Added

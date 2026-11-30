@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "engineering-manual",
+  "displayName": "Engineering Manual",
+  "version": "1.5.0",
+  "description": "SOP for AI agents and human engineers: 11 SDLC phases, 108 task cards, gates G0-G10, 12 permission-scoped roles, evidence-based completion, and RoE-governed security testing.",
+  "license": "MIT",
+  "keywords": ["sdlc", "agent-skills", "governance", "security", "evidence"],
+  "skills": ["./.devin/skills"]
+}

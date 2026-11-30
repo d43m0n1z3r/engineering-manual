@@ -54,8 +54,9 @@ This matrix defines *competency requirements* — what an agent or engineer must
 know and how competence is validated. It is deliberately not operational
 guidance. Execution guidance lives in the phase READMEs, task cards,
 checklists, and standards; agent-invocable entry points live in
-`.devin/skills/` (installed into projects by `scripts/init_project.py
---with-devin-skills`), and role-scoped agent personas live in
+`.devin/skills/` (the canonical `em-*` sources installed into projects by
+`scripts/init_project.py --with-skills` for `.agents/skills/`,
+`.claude/skills/`, and `.devin/skills/`), and role-scoped agent personas live in
 `agents/runtime/`. When assigning work, cite the relevant category numbers
 from `workflow/task-registry.json`'s `skills` field and the role's minimums
 from [role-minimums.md](role-minimums.md).

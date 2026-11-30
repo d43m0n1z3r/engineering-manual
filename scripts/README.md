@@ -27,16 +27,28 @@ ledger instantiated from `ledger-template/`).
 All accept `--project DIR` (a dir with `STATE.md` or `ledger/STATE.md`) or
 `--ledger PATH`.
 
-- `init_project.py TARGET [--ledger NAME] [--with-devin-skills] [--force]`
-  scaffolds `ledger-template/` into a project, creates `TASKS/` and `GATES/`,
-  appends `.gitignore` entries for `RESTRICTED/` and `graphify-out/`, and
-  optionally installs the `em-*` skills into `.devin/skills/` with paths
-  substituted for the target layout.
+- `init_project.py TARGET [--ledger NAME] [--with-skills] [--harnesses LIST]
+  [--with-agent-instructions|--no-agent-instructions] [--with-devin-skills]
+  [--force]` scaffolds `ledger-template/` into a project, creates `TASKS/`
+  and `GATES/`, appends `.gitignore` entries for `RESTRICTED/` and
+  `graphify-out/`, and optionally installs agent-facing entry points:
+  the `em-*` skills into per-harness skill directories (`.agents/skills/`
+  for Codex/Cursor/Cline/OpenCode/Zed and other Agent-Skills-compatible
+  tools, `.claude/skills/` for Claude Code, `.devin/skills/` for Devin —
+  `--harnesses` selects a subset, default `all`) with paths substituted and
+  frontmatter adapted per harness, plus a managed `em` block in the project
+  `AGENTS.md` and pointer files for Copilot (`.github/copilot-instructions.md`)
+  and Gemini CLI (`GEMINI.md`). `--with-devin-skills` remains as a
+  devin-only alias.
 - `task_readiness.py --project DIR` computes READY tasks from the project's
   `STATE.md` plus `workflow/task-registry.json`. Explicit
   `--verified/--claimed/--approved-gates` flags still work and merge with
   ledger state. Deterministic scheduling support — not a replacement for
   ledger state or human approvals.
+- `run_evals.py [-v]` runs the deterministic process-conformance evals
+  (fresh ledger validity, readiness gating, evidence requirements, gate
+  dossiers, task schema, multi-harness skill installs, AGENTS.md upsert,
+  tool guard) against throwaway projects. See `evals/README.md`.
 - `new_task.py <TASK-ID> --project DIR` instantiates the mandatory 14-field
   schema into `<ledger>/TASKS/<TASK-ID>.yaml`, prefilling registry-derived
   facts and marking project-specific fields `<FILL: ...>`.
@@ -51,10 +63,13 @@ All accept `--project DIR` (a dir with `STATE.md` or `ledger/STATE.md`) or
 
 ## Enforcement hook
 
-- `hooks/tool_guard.py` is a pre-tool-use guard (NN-03/NN-04): reads a JSON
-  hook payload on stdin and emits `{"decision": "block"|"allow"}` for secret
-  material, destructive commands, and writes to restricted/credential paths.
-  See `agents/tooling-governance.md` for wiring examples.
+- `hooks/tool_guard.py [--format generic|claude]` is a pre-tool-use guard
+  (NN-03/NN-04): reads a JSON hook payload on stdin and emits
+  `{"decision": "block"|"allow"}` (generic) or the Claude Code
+  `hookSpecificOutput.permissionDecision` shape (`--format claude`, also via
+  `TOOL_GUARD_FORMAT`) for secret material, destructive commands, and writes
+  to restricted/credential paths. See `agents/tooling-governance.md` for
+  wiring examples.
 
 ## Derived artifacts
 

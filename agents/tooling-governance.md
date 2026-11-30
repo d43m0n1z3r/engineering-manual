@@ -64,10 +64,11 @@ Wiring examples (adapt to your agent platform; all hooks themselves are
 untrusted tooling — vet them per the checklist above):
 
 - **Claude Code**: add to `.claude/settings.json` → `hooks.PreToolUse` an
-  entry running `python3 <manual>/scripts/hooks/tool_guard.py`; the script's
-  JSON output maps to the `permissionDecision` contract — if your version
-  requires it, wrap the call to translate `decision: block` into
-  `{"hookSpecificOutput": {"permissionDecision": "deny"}}`.
+  entry running `python3 <manual>/scripts/hooks/tool_guard.py --format claude`;
+  the script then emits the native
+  `{"hookSpecificOutput": {"hookEventName": "PreToolUse",
+  "permissionDecision": "deny"|"allow"}}` contract directly (also selectable
+  via `TOOL_GUARD_FORMAT=claude`).
 - **Devin / generic**: run the script as a pre-tool hook where the platform
   supports stdin/stdout JSON decisions; otherwise call it manually in skill
   instructions (the `em-*` skills do this for ledger/gate checks).

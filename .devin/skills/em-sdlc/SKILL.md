@@ -19,6 +19,13 @@ inside the manual repository itself, `{MANUAL}` is `.` and `{LEDGER}` is
 - `{MANUAL}` — root of the Engineering Manual checkout.
 - `{LEDGER}` — project ledger directory containing STATE.md.
 
+If `{MANUAL}`/`{LEDGER}` appear literally, this copy was installed without
+token substitution (e.g. via `npx skills add` or a plugin). Locate the
+Engineering Manual checkout (a directory containing `manifest.json` and
+`AGENTS.md`), or run
+`python3 <manual>/scripts/init_project.py <project> --with-skills` to
+install substituted copies, then restart the skill.
+
 Procedure:
 
 1. Read `{MANUAL}/AGENTS.md`, `{MANUAL}/INDEX.md`, `{LEDGER}/STATE.md`, and the

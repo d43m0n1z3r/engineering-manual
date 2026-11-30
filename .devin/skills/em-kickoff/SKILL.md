@@ -13,15 +13,15 @@ allowed-tools:
 Execute the X-KICKOFF pre-phase per the Engineering Manual.
 
 Setup tokens: `{MANUAL}` = Engineering Manual root (`.` inside the manual
-repo), `{LEDGER}` = ledger directory to create (default `ledger`).
+repo), `{LEDGER}` = ledger directory to create (default `ledger`). If `{MANUAL}`/`{LEDGER}` appear literally, this copy was installed without token substitution (e.g. via `npx skills add` or a plugin). Locate the Engineering Manual checkout (a directory containing `manifest.json` and `AGENTS.md`), or run `python3 <manual>/scripts/init_project.py <project> --with-skills` to install substituted copies, then restart the skill.
 
 1. Read `{MANUAL}/AGENTS.md`, `{MANUAL}/workflow/kickoff/README.md`,
    `{MANUAL}/workflow/gates/G0.md`, and the kickoff task cards
    `X-KICKOFF-T01..T04` under `{MANUAL}/workflow/kickoff/tasks/`.
 2. Initialize the project ledger:
    `python3 {MANUAL}/scripts/init_project.py . --ledger {LEDGER}`
-   (add `--with-devin-skills` to install the `em-*` skills into
-   `.devin/skills/`). Verify with
+   (add `--with-skills` to install the `em-*` skills for detected agent
+   harnesses, plus the `AGENTS.md` governance block). Verify with
    `python3 {MANUAL}/scripts/check_ledger.py .`.
 3. Instantiate each kickoff task with `new_task.py` and the 14-field schema
    (`{MANUAL}/agents/protocol/01-task-schema.md`).

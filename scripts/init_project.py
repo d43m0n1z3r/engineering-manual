@@ -3,13 +3,24 @@
 
 Copies ``ledger-template/`` into the target project, creates the operational
 directories (``TASKS/``, ``GATES/``), writes a ``.gitignore`` for generated or
-restricted paths, and optionally installs the ``em-*`` Devin skills into
-``.devin/skills/`` with ``{MANUAL}``/``{LEDGER}`` tokens substituted for the
-target layout.
+restricted paths, and optionally installs agent-facing entry points:
+
+- ``em-*`` skills into per-harness skill directories (``.agents/skills/``
+  for Codex/Cursor/Cline/OpenCode/Zed and other Agent-Skills-compatible
+  tools, ``.claude/skills/`` for Claude Code, ``.devin/skills/`` for Devin),
+  with ``{MANUAL}``/``{LEDGER}`` tokens substituted for the target layout and
+  frontmatter adapted per harness.
+- a managed ``em`` block in the project ``AGENTS.md`` (created if missing,
+  updated in place on re-run) plus pointer files for GitHub Copilot
+  (``.github/copilot-instructions.md``) and Gemini CLI (``GEMINI.md``).
 
 Usage:
     python3 scripts/init_project.py /path/to/project
     python3 scripts/init_project.py /path/to/project --ledger workspace/ledger
+    python3 scripts/init_project.py /path/to/project --with-skills
+    python3 scripts/init_project.py /path/to/project --with-skills \
+        --harnesses agents,claude
+    python3 scripts/init_project.py /path/to/project --with-agent-instructions
     python3 scripts/init_project.py /path/to/project --with-devin-skills \
         --manual /path/to/engineering-manual
 
@@ -19,6 +30,7 @@ The script refuses to overwrite an existing STATE.md unless --force is given.
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -26,6 +38,35 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / "ledger-template"
 SKILLS_SRC = ROOT / ".devin" / "skills"
+AGENTS_TMPL = ROOT / "agent-install" / "AGENTS.md.tmpl"
+
+EM_BEGIN = "<!-- em:begin -->"
+EM_END = "<!-- em:end -->"
+
+# Harness id -> skills directory relative to the project root.
+# `.agents/skills/` is the cross-vendor Agent Skills location read by Codex,
+# Cursor, Cline, OpenCode, Zed, and others; `.claude/skills/` is Claude Code;
+# `.devin/skills/` is Devin.
+HARNESS_DIRS = {
+    "agents": ".agents/skills",
+    "claude": ".claude/skills",
+    "devin": ".devin/skills",
+}
+ALL_HARNESSES = tuple(HARNESS_DIRS)
+
+# Devin-style tool names -> Claude Code allowed-tools names. Unknown names are
+# dropped for the claude target; the generic `agents` target omits the field.
+CLAUDE_TOOLS = {
+    "read": "Read",
+    "grep": "Grep",
+    "glob": "Glob",
+    "exec": "Bash",
+    "edit": "Edit",
+    "write": "Write",
+    "webfetch": "WebFetch",
+    "websearch": "WebSearch",
+    "notebookedit": "NotebookEdit",
+}
 
 
 def copy_template(target_ledger: Path, force: bool) -> None:
@@ -62,14 +103,64 @@ def update_gitignore(project: Path, ledger_name: str) -> None:
             fh.write(f"{w}\n")
 
 
-def install_skills(project: Path, manual_root: Path, ledger_dir_name: str) -> list[Path]:
-    """Copy em-* skills into <project>/.devin/skills with token substitution."""
+def _split_frontmatter(text: str) -> tuple[str, str, str] | None:
+    """Return (prefix, frontmatter, rest) for a SKILL.md-style document."""
+    if not text.startswith("---"):
+        return None
+    parts = text.split("---", 2)
+    if len(parts) < 3 or parts[0].strip():
+        return None
+    return parts[0], parts[1], parts[2]
+
+
+def transform_frontmatter(text: str, harness: str) -> str:
+    """Adapt the Devin-style `allowed-tools` frontmatter per harness.
+
+    - ``devin``: verbatim.
+    - ``claude``: tool names mapped to Claude Code names; unmapped dropped.
+    - ``agents`` (generic Agent Skills): field removed — the spec only
+      requires ``name`` and ``description`` and tool names vary by runtime.
+    """
+    if harness == "devin":
+        return text
+    split = _split_frontmatter(text)
+    if split is None:
+        return text
+    prefix, fm, rest = split
+
+    block_re = re.compile(r"(?m)^allowed-tools:[^\n]*\n(?:[ \t]+-[^\n]*\n?)+")
+    match = block_re.search(fm)
+    if not match:
+        return text
+    names = re.findall(r"-[ \t]+([A-Za-z0-9_-]+)", match.group(0))
+
+    if harness == "agents":
+        new_fm = fm[: match.start()] + fm[match.end() :]
+    elif harness == "claude":
+        mapped = []
+        for name in names:
+            tool = CLAUDE_TOOLS.get(name.lower())
+            if tool and tool not in mapped:
+                mapped.append(tool)
+        new_block = "allowed-tools:\n" + "".join(f"  - {t}\n" for t in mapped) if mapped else ""
+        new_fm = fm[: match.start()] + new_block + fm[match.end() :]
+    else:
+        return text
+    return prefix + "---" + new_fm + "---" + rest
+
+
+def install_skills(
+    project: Path,
+    manual_root: Path,
+    ledger_dir_name: str,
+    harnesses: list[str],
+) -> list[Path]:
+    """Copy em-* skills into each harness's skill dir with token substitution."""
     if not SKILLS_SRC.is_dir():
         raise SystemExit(f"skills template dir missing: {SKILLS_SRC}")
 
     # Path from each installed skill dir back to the manual root, relative to
     # the project root when possible.
-    skills_dest_root = project / ".devin" / "skills"
     try:
         manual_token = Path(manual_root.resolve()).relative_to(project.resolve()).as_posix()
     except ValueError:
@@ -78,20 +169,77 @@ def install_skills(project: Path, manual_root: Path, ledger_dir_name: str) -> li
         manual_token = "."
 
     written: list[Path] = []
-    for skill_dir in sorted(SKILLS_SRC.iterdir()):
-        if not skill_dir.is_dir():
-            continue
-        for src in skill_dir.rglob("*"):
-            if not src.is_file():
+    for harness in harnesses:
+        skills_dest_root = project / HARNESS_DIRS[harness]
+        for skill_dir in sorted(SKILLS_SRC.iterdir()):
+            if not skill_dir.is_dir():
                 continue
-            rel = src.relative_to(SKILLS_SRC)
-            dest = skills_dest_root / rel
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            text = src.read_text(encoding="utf-8")
-            text = text.replace("{MANUAL}", manual_token)
-            text = text.replace("{LEDGER}", ledger_dir_name)
-            dest.write_text(text, encoding="utf-8")
-            written.append(dest)
+            for src in skill_dir.rglob("*"):
+                if not src.is_file():
+                    continue
+                rel = src.relative_to(SKILLS_SRC)
+                dest = skills_dest_root / rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                text = src.read_text(encoding="utf-8")
+                text = text.replace("{MANUAL}", manual_token)
+                text = text.replace("{LEDGER}", ledger_dir_name)
+                text = transform_frontmatter(text, harness)
+                dest.write_text(text, encoding="utf-8")
+                written.append(dest)
+    return written
+
+
+POINTER_TEXT = (
+    "This project is governed by the Engineering Manual. Follow the managed\n"
+    "`em` block in `AGENTS.md` (between `<!-- em:begin -->` and\n"
+    "`<!-- em:end -->`) before making changes.\n"
+)
+
+
+def install_agent_instructions(project: Path, manual_root: Path, ledger_dir_name: str) -> list[Path]:
+    """Install the managed AGENTS.md block and pointer files for agents that
+    read instruction files rather than (or in addition to) SKILL.md skills."""
+    try:
+        manual_token = Path(manual_root.resolve()).relative_to(project.resolve()).as_posix()
+    except ValueError:
+        manual_token = Path(manual_root.resolve()).as_posix()
+
+    if not AGENTS_TMPL.is_file():
+        raise SystemExit(f"agent instructions template missing: {AGENTS_TMPL}")
+    block = (
+        AGENTS_TMPL.read_text(encoding="utf-8")
+        .replace("{MANUAL}", manual_token)
+        .replace("{LEDGER}", ledger_dir_name)
+    )
+
+    written: list[Path] = []
+    agents_md = project / "AGENTS.md"
+    if agents_md.exists():
+        text = agents_md.read_text(encoding="utf-8")
+        if EM_BEGIN in text and EM_END in text:
+            new_text = re.sub(
+                re.escape(EM_BEGIN) + r".*?" + re.escape(EM_END),
+                lambda _m: block.strip("\n"),
+                text,
+                count=1,
+                flags=re.DOTALL,
+            )
+        else:
+            new_text = text.rstrip() + "\n\n" + block
+        agents_md.write_text(new_text if new_text.endswith("\n") else new_text + "\n", encoding="utf-8")
+    else:
+        agents_md.write_text("# Agent instructions\n\n" + block, encoding="utf-8")
+    written.append(agents_md)
+
+    # Pointer files for harnesses that read their own instruction file. Never
+    # clobber an existing file — a project's own instructions take precedence.
+    for rel in (".github/copilot-instructions.md", "GEMINI.md"):
+        path = project / rel
+        if path.exists():
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(POINTER_TEXT, encoding="utf-8")
+        written.append(path)
     return written
 
 
@@ -100,7 +248,18 @@ def main() -> int:
     ap.add_argument("project", help="target project directory (created if needed)")
     ap.add_argument("--ledger", default="ledger", help="ledger dir name relative to project (default: ledger)")
     ap.add_argument("--manual", default=str(ROOT), help="path to the Engineering Manual root")
-    ap.add_argument("--with-devin-skills", action="store_true", help="install em-* skills into .devin/skills/")
+    ap.add_argument("--with-skills", action="store_true",
+                    help="install em-* skills into agent skill directories")
+    ap.add_argument("--harnesses", default="all",
+                    help="comma-separated harnesses for --with-skills: "
+                         + ",".join(ALL_HARNESSES) + ",all (default: all)")
+    ap.add_argument("--with-devin-skills", action="store_true",
+                    help="deprecated alias: --with-skills --harnesses devin")
+    ap.add_argument("--with-agent-instructions", action=argparse.BooleanOptionalAction,
+                    default=None,
+                    help="install the managed AGENTS.md block plus Copilot/Gemini "
+                         "pointer files (default: on when skills are installed; "
+                         "use --no-agent-instructions to disable)")
     ap.add_argument("--force", action="store_true", help="overwrite an existing ledger")
     args = ap.parse_args()
 
@@ -115,9 +274,40 @@ def main() -> int:
     update_gitignore(project, args.ledger)
     print(f"ledger initialized at {ledger}")
 
-    if args.with_devin_skills:
-        written = install_skills(project, manual_root, args.ledger)
-        print(f"installed {len(written)} skill files under {project / '.devin' / 'skills'}")
+    # Resolve harness selection.
+    harnesses: set[str] = set()
+    raw = args.harnesses.strip().lower()
+    if raw in ("", "all"):
+        harnesses.update(ALL_HARNESSES)
+    else:
+        for name in raw.split(","):
+            name = name.strip()
+            if name and name != "all":
+                harnesses.add(name)
+    unknown = harnesses - set(HARNESS_DIRS)
+    if unknown:
+        raise SystemExit(f"unknown harness(es): {', '.join(sorted(unknown))}; choose from {', '.join(ALL_HARNESSES)},all")
+
+    skills_requested = args.with_skills or args.with_devin_skills
+    if args.with_devin_skills and not args.with_skills:
+        harnesses = {"devin"}  # legacy flag keeps its original devin-only target
+    elif args.with_devin_skills:
+        harnesses.add("devin")
+    instructions = args.with_agent_instructions
+    if instructions is None:
+        instructions = skills_requested
+
+    if skills_requested:
+        if not harnesses:
+            raise SystemExit("no harnesses selected; pass --harnesses or use 'all'")
+        ordered = [h for h in ALL_HARNESSES if h in harnesses]
+        written = install_skills(project, manual_root, args.ledger, ordered)
+        dirs = ", ".join(str(project / HARNESS_DIRS[h]) for h in ordered)
+        print(f"installed {len(written)} skill files under {dirs}")
+
+    if instructions:
+        written = install_agent_instructions(project, manual_root, args.ledger)
+        print(f"installed agent instructions: {', '.join(str(p.relative_to(project)) for p in written)}")
 
     print("\nNext steps:")
     print(f"  1. python3 {manual_root}/scripts/check_ledger.py {project}")

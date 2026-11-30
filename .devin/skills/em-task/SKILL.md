@@ -13,7 +13,7 @@ allowed-tools:
 Execute one task card under the Engineering Manual.
 
 Setup tokens: `{MANUAL}` = Engineering Manual root (`.` inside the manual
-repo), `{LEDGER}` = project ledger directory.
+repo), `{LEDGER}` = project ledger directory. If `{MANUAL}`/`{LEDGER}` appear literally, this copy was installed without token substitution (e.g. via `npx skills add` or a plugin). Locate the Engineering Manual checkout (a directory containing `manifest.json` and `AGENTS.md`), or run `python3 <manual>/scripts/init_project.py <project> --with-skills` to install substituted copies, then restart the skill.
 
 1. Read `{MANUAL}/AGENTS.md`, `{LEDGER}/STATE.md`, and the task card at
    `{MANUAL}/workflow/**/tasks/<ID>.md` plus its linked phase README and

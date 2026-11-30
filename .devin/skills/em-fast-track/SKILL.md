@@ -14,7 +14,7 @@ Handle a small or trivial change under the Engineering Manual without
 skipping its invariants.
 
 Setup tokens: `{MANUAL}` = Engineering Manual root (`.` inside the manual
-repo), `{LEDGER}` = project ledger directory.
+repo), `{LEDGER}` = project ledger directory. If `{MANUAL}`/`{LEDGER}` appear literally, this copy was installed without token substitution (e.g. via `npx skills add` or a plugin). Locate the Engineering Manual checkout (a directory containing `manifest.json` and `AGENTS.md`), or run `python3 <manual>/scripts/init_project.py <project> --with-skills` to install substituted copies, then restart the skill.
 
 1. First read `{MANUAL}/agents/protocol/12-fast-track.md` and confirm the
    change qualifies (docs/typo fixes, comment-only edits, small config

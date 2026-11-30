@@ -51,7 +51,8 @@ The [task index](TASKS.md) lists generated task cards.
 | Task orchestration | [Task registry](workflow/task-registry.json), [registry doc](workflow/task-registry.md), [dependencies](workflow/state-machine/dependencies.md), [orchestration runbook](workflow/state-machine/orchestration-runbook.md) |
 | Repository consistency checks | [check_manual.py](scripts/check_manual.py), [build_task_registry.py](scripts/build_task_registry.py), [generate_derived.py](scripts/generate_derived.py), [task_readiness.py](scripts/task_readiness.py), [scripts README](scripts/README.md) |
 | Project tooling (ledger, tasks, gates, init) | [init_project.py](scripts/init_project.py), [new_task.py](scripts/new_task.py), [check_ledger.py](scripts/check_ledger.py), [check_gate.py](scripts/check_gate.py), [ledger README](ledger-template/README.md) |
-| Agent skills / runtime packaging | [.devin/skills](.devin/skills/), [agents/runtime/](agents/runtime/README.md) |
+| Agent skills / runtime packaging | [.devin/skills](.devin/skills/), [agents/runtime/](agents/runtime/README.md), [QUICKSTART.md](QUICKSTART.md) |
+| Process evals | [evals/README.md](evals/README.md), [run_evals.py](scripts/run_evals.py) |
 | Enforcement hooks | [tool_guard.py](scripts/hooks/tool_guard.py), [tooling governance](agents/tooling-governance.md#enforcement-hooks) |
 | Trivial/small changes | [Fast-track path](agents/protocol/12-fast-track.md) |
 | Manual defects found during projects | [PROCESS-FEEDBACK.md](ledger-template/PROCESS-FEEDBACK.md) |
@@ -73,7 +74,7 @@ The [task index](TASKS.md) lists generated task cards.
 | `checklists/` | Definitions of done and engineering checklists, including agent ecosystem, gate dossier, supply chain, and data protection |
 | `ledger-template/` | Starter project state and traceability files |
 | `scripts/` | Consistency checks, derived-artifact and registry generators, readiness helper, project ledger tooling, and the tool guard hook |
-| `.devin/skills/` | Agent-native skill entry points (`em-*`) for Devin-compatible agents; install into projects via `init_project.py --with-devin-skills` |
+| `.devin/skills/` | Canonical `em-*` skill sources; `init_project.py --with-skills` installs them into `.agents/skills/` (Codex, Cursor, Cline, OpenCode, Zed, …), `.claude/skills/` (Claude Code), and `.devin/skills/` (Devin), plus a managed `AGENTS.md` block |
 | `.github/` | CI workflow for manual checks |
 | `source/` | Frozen original generation input and provenance note |
 | `XREF.md` | Map of original numbered sections to generated files |

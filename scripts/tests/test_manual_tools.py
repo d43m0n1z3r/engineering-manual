@@ -213,9 +213,97 @@ class TestToolGuard(unittest.TestCase):
         r = self.guard({"tool_name": "exec", "tool_input": {"command": "git push --force origin main"}})
         self.assertEqual(r["decision"], "block")
 
+    def test_claude_format(self):
+        out = run("hooks/tool_guard.py", "--format", "claude",
+                  stdin=json.dumps({"tool_name": "Write", "tool_input": {"file_path": "x.py", "content": "key='AKIAIOSFODNN7EXAMPLE'"}}))
+        self.assertEqual(out.returncode, 0, out.stderr)
+        r = json.loads(out.stdout)
+        hso = r["hookSpecificOutput"]
+        self.assertEqual(hso["hookEventName"], "PreToolUse")
+        self.assertEqual(hso["permissionDecision"], "deny")
+        self.assertIn("permissionDecisionReason", hso)
+
+        out = run("hooks/tool_guard.py", "--format", "claude",
+                  stdin=json.dumps({"tool_name": "Read", "tool_input": {"file_path": "x.py"}}))
+        r = json.loads(out.stdout)
+        self.assertEqual(r["hookSpecificOutput"]["permissionDecision"], "allow")
+
     def test_blocks_restricted_path(self):
         r = self.guard({"tool_name": "write", "tool_input": {"file_path": "ledger/RESTRICTED/VULNS.md", "content": "x"}})
         self.assertEqual(r["decision"], "block")
+
+
+class TestInitProjectHarnesses(unittest.TestCase):
+    def test_with_skills_installs_all_harnesses(self):
+        with tempfile.TemporaryDirectory() as td:
+            proj = Path(td) / "proj"
+            res = run("init_project.py", str(proj), "--with-skills")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            for d in (".agents/skills", ".claude/skills", ".devin/skills"):
+                self.assertTrue((proj / d / "em-sdlc" / "SKILL.md").exists(), d)
+            # AGENTS.md block installed by default with skills
+            agents_md = (proj / "AGENTS.md").read_text()
+            self.assertIn("<!-- em:begin -->", agents_md)
+            self.assertIn("<!-- em:end -->", agents_md)
+            self.assertIn("Engineering Manual", agents_md)
+            self.assertTrue((proj / ".github/copilot-instructions.md").exists())
+            self.assertTrue((proj / "GEMINI.md").exists())
+
+    def test_frontmatter_adapted_per_harness(self):
+        with tempfile.TemporaryDirectory() as td:
+            proj = Path(td) / "proj"
+            res = run("init_project.py", str(proj), "--with-skills")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            devin = (proj / ".devin/skills/em-sdlc/SKILL.md").read_text()
+            claude = (proj / ".claude/skills/em-sdlc/SKILL.md").read_text()
+            agents = (proj / ".agents/skills/em-sdlc/SKILL.md").read_text()
+            self.assertIn("- exec", devin)
+            self.assertIn("- Bash", claude)
+            self.assertNotIn("allowed-tools", agents)
+            for text in (devin, claude, agents):
+                self.assertIn("name: em-sdlc", text)
+                self.assertIn("description:", text)
+
+    def test_harnesses_subset_and_legacy_flag(self):
+        with tempfile.TemporaryDirectory() as td:
+            proj = Path(td) / "p1"
+            res = run("init_project.py", str(proj), "--with-skills", "--harnesses", "agents,claude")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertTrue((proj / ".agents/skills/em-task/SKILL.md").exists())
+            self.assertTrue((proj / ".claude/skills/em-task/SKILL.md").exists())
+            self.assertFalse((proj / ".devin").exists())
+
+            proj2 = Path(td) / "p2"
+            res = run("init_project.py", str(proj2), "--with-devin-skills")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertTrue((proj2 / ".devin/skills/em-task/SKILL.md").exists())
+            self.assertFalse((proj2 / ".agents").exists())
+            self.assertFalse((proj2 / ".claude").exists())
+
+    def test_agents_md_idempotent_and_preserves_user_content(self):
+        with tempfile.TemporaryDirectory() as td:
+            proj = Path(td) / "proj"
+            (proj / "AGENTS.md").parent.mkdir(parents=True)
+            (proj / "AGENTS.md").write_text("# My rules\n\nDo my own thing.\n", encoding="utf-8")
+            res = run("init_project.py", str(proj), "--with-skills")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            text = (proj / "AGENTS.md").read_text()
+            self.assertIn("Do my own thing.", text)
+            self.assertEqual(text.count("<!-- em:begin -->"), 1)
+            # Re-run replaces the block, does not duplicate it
+            res = run("init_project.py", str(proj), "--with-skills", "--force")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            text2 = (proj / "AGENTS.md").read_text()
+            self.assertEqual(text2.count("<!-- em:begin -->"), 1)
+            self.assertIn("Do my own thing.", text2)
+
+    def test_agent_instructions_without_skills(self):
+        with tempfile.TemporaryDirectory() as td:
+            proj = Path(td) / "proj"
+            res = run("init_project.py", str(proj), "--with-agent-instructions")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertTrue((proj / "AGENTS.md").exists())
+            self.assertFalse((proj / ".agents").exists())
 
 
 class TestGenerateDerived(unittest.TestCase):
