@@ -9,6 +9,48 @@ sibling directories (`engineering-manual-X.Y.Z/`).
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [1.4.0] - 2026-11-30
+
+### Added
+
+- **Agent-native skill packaging**: six `em-*` skills under `.devin/skills/`
+  (`em-sdlc`, `em-kickoff`, `em-task`, `em-gate`, `em-security`,
+  `em-fast-track`) with `{MANUAL}`/`{LEDGER}` tokens, installable into
+  projects via `scripts/init_project.py --with-devin-skills`.
+- **Portable role runtime prompts** in `agents/runtime/` — system-prompt-ready
+  personas for all 12 roles, packaged from the role catalogue.
+- **Project tooling scripts** (stdlib-only, tested):
+  - `init_project.py` — scaffold `ledger-template/` into a project, create
+    `TASKS/`/`GATES/`, gitignore restricted/generated paths, install skills.
+  - `task_readiness.py` now reads project `STATE.md` via `--project`/`--ledger`
+    (CLI flags retained and merged).
+  - `new_task.py` — instantiate the 14-field task schema into
+    `<ledger>/TASKS/<ID>.yaml` from registry data.
+  - `check_ledger.py` — validate ledger structure, status vocabularies,
+    evidence references, and gate approvals.
+  - `check_gate.py` — structural dossier check against the review procedure.
+  - `scripts/hooks/tool_guard.py` — pre-tool-use guard blocking secret
+    material, destructive commands, and restricted-path writes (NN-03/NN-04).
+- **`generate_derived.py`** — the in-repository generator for task cards,
+  role cards, and `TASKS.md`; `--check` mode wired into CI so derived
+  artifacts can no longer silently drift from source tables.
+- **Fast-track path** for trivial changes (`agents/protocol/12-fast-track.md`)
+  and a second worked example (`workflow/worked-example-defect-fix.md`).
+- **`PROCESS-FEEDBACK.md`** ledger register — the manual's own defect/improvement
+  loop, feeding `AMENDMENT-PROCESS.md`.
+- Ledger template gained `TASKS/`, `GATES/`, and `PROCESS-FEEDBACK.md`;
+  `agents/tooling-governance.md` documents hook wiring; script tests under
+  `scripts/tests/` run in CI.
+
+### Changed
+
+- `AGENTS.md` start-a-task ritual now references readiness computation, task
+  instantiation, ledger checks, and the fast-track path.
+- `check_manual.py` additionally validates `em-*` skill frontmatter and
+  role/runtime-prompt coverage.
+
 ## [1.3.0] - 2026-11-27
 
 ### Added

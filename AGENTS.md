@@ -50,19 +50,26 @@ then provide the commit message.
 
 1. Read the project ledger when one exists: `STATE.md`, relevant assumptions,
    and handoffs. If the workspace is a project using this manual, the ledger is
-   initialized from `ledger-template/` at X-KICKOFF-T03; if no ledger exists
-   yet, say so instead of inventing state. If the workspace is this manual
-   repository itself, there is no project `STATE.md` — use `INDEX.md`,
-   `REPORT.md`, and the relevant manual files. Query the Graphify knowledge
-   graph for relevant facts when it is configured.
-2. Open the appropriate role card, task card, and source phase document.
-3. Instantiate the full task schema. Verify preconditions with evidence.
-4. Load applicable security controls, standards, gates, and templates.
+   initialized from `ledger-template/` at X-KICKOFF-T03 (or scaffolded with
+   `scripts/init_project.py`); if no ledger exists yet, say so instead of
+   inventing state. If the workspace is this manual repository itself, there is
+   no project `STATE.md` — use `INDEX.md`, `REPORT.md`, and the relevant
+   manual files. Query the Graphify knowledge graph for relevant facts when it
+   is configured.
+2. Check readiness with `scripts/task_readiness.py --project .` when a ledger
+   exists. For trivial changes (docs, typos, comment-only edits, patch bumps),
+   the [fast-track path](agents/protocol/12-fast-track.md) applies — it
+   reduces ceremony, never evidence.
+3. Open the appropriate role card, task card, and source phase document.
+4. Instantiate the full task schema (`scripts/new_task.py <ID> --project .`
+   generates the skeleton into `TASKS/`). Verify preconditions with evidence.
+5. Load applicable security controls, standards, gates, and templates.
    Read additional files when needed; do not guess omitted requirements.
-5. Execute within your assigned permission tier and scope.
-6. Record outputs, evidence, limitations, and decisions. Refresh the
-   Graphify graph when configured.
-7. Request independent review and hand off the result.
+6. Execute within your assigned permission tier and scope.
+7. Record outputs, evidence, limitations, and decisions. Run
+   `scripts/check_ledger.py` before claiming completion; refresh the Graphify
+   graph when configured.
+8. Request independent review and hand off the result.
 
 If required information or approval is missing, stop the dependent work and
 escalate. Do not silently invent an answer.

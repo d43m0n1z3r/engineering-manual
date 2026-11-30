@@ -51,3 +51,36 @@ descriptions/schemas, or suspicious behavior.
 - Re-run the vetting checklist before upgrading agent tooling.
 - A compromised or suspicious tool is suspended, evidence is preserved, and the
   incident is reported to the Security Authority.
+
+## Enforcement hooks
+
+Hooks are the mechanism that makes non-negotiables enforceable rather than
+advisory. `scripts/hooks/tool_guard.py` is a reference pre-tool-use guard:
+it reads a JSON payload on stdin and returns `{"decision": "block"|"allow"}`
+for secret material, destructive commands, and writes to restricted or
+credential paths (NN-03/NN-04).
+
+Wiring examples (adapt to your agent platform; all hooks themselves are
+untrusted tooling — vet them per the checklist above):
+
+- **Claude Code**: add to `.claude/settings.json` → `hooks.PreToolUse` an
+  entry running `python3 <manual>/scripts/hooks/tool_guard.py`; the script's
+  JSON output maps to the `permissionDecision` contract — if your version
+  requires it, wrap the call to translate `decision: block` into
+  `{"hookSpecificOutput": {"permissionDecision": "deny"}}`.
+- **Devin / generic**: run the script as a pre-tool hook where the platform
+  supports stdin/stdout JSON decisions; otherwise call it manually in skill
+  instructions (the `em-*` skills do this for ledger/gate checks).
+- **CI**: the same secret/destructive patterns can gate commits via
+  `check_manual.py`-style scanning in project pipelines.
+
+Hook design rules:
+
+- Hooks MUST fail closed for the categories they cover: a guard that errors
+  should block, not silently allow (log the error as evidence).
+- Keep hook scripts stdlib-only and pinned; they run with the agent's
+  privileges.
+- A blocked action is not a suggestion to retry differently — record it in
+  `LOG/` if it affects the task, and escalate if the block is wrong
+  (the hook may be over-broad; fix the hook via the manual's amendment
+  process, not by bypassing it).

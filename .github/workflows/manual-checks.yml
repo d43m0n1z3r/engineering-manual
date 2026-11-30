@@ -10,7 +10,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Derived artifacts freshness
+        run: python3 scripts/generate_derived.py --check
       - name: Task registry freshness
         run: python3 scripts/build_task_registry.py --check
       - name: Manual consistency checks
         run: python3 scripts/check_manual.py
+      - name: Script tests
+        run: python3 -m unittest discover -s scripts/tests

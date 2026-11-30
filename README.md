@@ -4,7 +4,7 @@
 > engineers that design, build, secure, test, deploy, and operate software.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](manifest.json)
+[![Version](https://img.shields.io/badge/version-1.4.0-blue.svg)](manifest.json)
 [![Phases](https://img.shields.io/badge/SDLC%20phases-11-orange.svg)](workflow/phases/)
 [![Tasks](https://img.shields.io/badge/task%20cards-108-orange.svg)](TASKS.md)
 [![Roles](https://img.shields.io/badge/agent%20roles-12-purple.svg)](agents/roles/)
@@ -68,18 +68,24 @@ operations, and improvement.
 | `templates/` | Template catalog: evidence, gate dossier, RoE, ADR, vulnerability, incident, PR, CCR |
 | `checklists/` | Definitions of done and per-domain engineering checklists |
 | `ledger-template/` | Starter project state and traceability files for new projects |
-| `scripts/` | Repository consistency checks and the task-registry generator |
+| `scripts/` | Consistency checks, derived-artifact generators, project ledger tooling (`init_project.py`, `task_readiness.py`, `new_task.py`, `check_ledger.py`, `check_gate.py`), tests, and the `tool_guard.py` enforcement hook |
+| `.devin/skills/` | Agent-native `em-*` skill entry points (orchestrator, kickoff, task, gate, security, fast-track); install into projects via `init_project.py --with-devin-skills` |
+| `agents/runtime/` | Portable system-prompt personas for the 12 agent roles |
 | `.github/` | CI checks for this manual |
 | `source/` | The frozen original generation input, preserved for audit |
 
 ## Quick start
 
 1. Read [`AGENTS.md`](AGENTS.md), then [`INDEX.md`](INDEX.md).
-2. To run a project under this manual, copy `ledger-template/` into your
-   project and follow the task lifecycle in `agents/protocol/`.
+2. To run a project under this manual:
+   `python3 scripts/init_project.py /path/to/project --with-devin-skills`
+   scaffolds the ledger, creates `TASKS/`/`GATES/`, and installs the `em-*`
+   agent skills. Then follow the task lifecycle in `agents/protocol/` —
+   `scripts/task_readiness.py` shows READY work and `scripts/new_task.py`
+   instantiates task schemas.
 3. Find any task by ID in [`TASKS.md`](TASKS.md).
 4. New to a phase? Start at `workflow/phases/` and work through the README in
-   each phase directory.
+   each phase directory; two worked examples are in `workflow/`.
 
 ## Provenance and caveats
 

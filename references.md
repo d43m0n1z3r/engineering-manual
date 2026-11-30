@@ -1,6 +1,11 @@
 # PART 20 — REFERENCE STANDARDS AND FURTHER READING
 
 > Verify the current edition and the version of every reference before relying on it (§0.3).
+>
+> Review cadence: the Technical Reviewer re-validates cited editions at each
+> major release and whenever a standard is found stale in project use; record
+> edition drift as `STALE` entries in the project `PROCESS-FEEDBACK.md`
+> register so fixes flow through the amendment process.
 
 | Domain | References |
 |---|---|

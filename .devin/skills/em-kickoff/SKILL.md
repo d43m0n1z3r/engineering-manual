@@ -1,0 +1,37 @@
+---
+name: em-kickoff
+description: Run the X-KICKOFF pre-phase (G0) — charter, authorities, access register, ledger init, security-testing baseline
+argument-hint: "[project name or increment]"
+allowed-tools:
+  - read
+  - grep
+  - glob
+  - exec
+  - edit
+---
+
+Execute the X-KICKOFF pre-phase per the Engineering Manual.
+
+Setup tokens: `{MANUAL}` = Engineering Manual root (`.` inside the manual
+repo), `{LEDGER}` = ledger directory to create (default `ledger`).
+
+1. Read `{MANUAL}/AGENTS.md`, `{MANUAL}/workflow/kickoff/README.md`,
+   `{MANUAL}/workflow/gates/G0.md`, and the kickoff task cards
+   `X-KICKOFF-T01..T04` under `{MANUAL}/workflow/kickoff/tasks/`.
+2. Initialize the project ledger:
+   `python3 {MANUAL}/scripts/init_project.py . --ledger {LEDGER}`
+   (add `--with-devin-skills` to install the `em-*` skills into
+   `.devin/skills/`). Verify with
+   `python3 {MANUAL}/scripts/check_ledger.py .`.
+3. Instantiate each kickoff task with `new_task.py` and the 14-field schema
+   (`{MANUAL}/agents/protocol/01-task-schema.md`).
+4. Populate the charter, authority register (sponsor, product owner,
+   Engineering Authority, Security Authority, data owner), access register,
+   and the security-testing authorization baseline. Default: no active
+   offensive testing until a signed RoE exists
+   (`{MANUAL}/templates/roe.md`, `{MANUAL}/workflow/phases/06-security/B-offensive-security.md`).
+5. If the project uses Graphify, build `graphify-out/` and record it in
+   `{LEDGER}/MEMORY.md`.
+6. Assemble the G0 dossier per `{MANUAL}/templates/gate-dossier.md`, run
+   `python3 {MANUAL}/scripts/check_gate.py G0 --dossier <file>`, and update
+   STATE.md. G0 requires human signatures — agents cannot self-approve.

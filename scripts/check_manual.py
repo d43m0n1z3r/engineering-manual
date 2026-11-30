@@ -206,6 +206,31 @@ def check_registry(card_ids: set[str]) -> None:
         fail("task-registry.json: dependency graph contains a cycle")
 
 
+def check_agent_packaging() -> None:
+    """Verify .devin/skills frontmatter and agents/runtime prompt coverage."""
+    skills_dir = ROOT / ".devin" / "skills"
+    if skills_dir.is_dir():
+        for skill_md in sorted(skills_dir.glob("*/SKILL.md")):
+            text = skill_md.read_text(encoding="utf-8")
+            if not text.startswith("---"):
+                fail(f"{rel(skill_md)}: missing YAML frontmatter")
+                continue
+            head = text.split("---", 2)[1]
+            for field in ("name:", "description:"):
+                if field not in head:
+                    fail(f"{rel(skill_md)}: frontmatter missing '{field}'")
+
+    roles_dir = ROOT / "agents" / "roles"
+    runtime_dir = ROOT / "agents" / "runtime"
+    if runtime_dir.is_dir():
+        role_cards = {p.stem for p in roles_dir.glob("*.md") if p.name != "README.md"}
+        prompts = {p.stem for p in runtime_dir.glob("*.md") if p.name != "README.md"}
+        for slug in sorted(role_cards - prompts):
+            fail(f"agents/runtime/{slug}.md missing for role card {slug}")
+        for slug in sorted(prompts - role_cards):
+            fail(f"agents/runtime/{slug}.md has no matching role card")
+
+
 def check_checklists_and_secrets() -> None:
     for path in sorted((ROOT / "checklists").glob("*.md")):
         if path.name == "README.md":
@@ -237,6 +262,7 @@ def main() -> int:
     check_links()
     check_section_refs()
     check_registry(card_ids)
+    check_agent_packaging()
     check_checklists_and_secrets()
 
     if errors:

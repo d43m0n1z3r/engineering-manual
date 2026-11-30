@@ -49,7 +49,13 @@ The [task index](TASKS.md) lists generated task cards.
 | Agent capability validation | [Role skill minimums](skills/role-minimums.md), [assessment rubric](skills/assessment-rubric.md), and the Agent Capability Register in [documentation standard](standards/documentation.md) |
 | Template coverage | [Template catalog](templates/README.md) |
 | Task orchestration | [Task registry](workflow/task-registry.json), [registry doc](workflow/task-registry.md), [dependencies](workflow/state-machine/dependencies.md), [orchestration runbook](workflow/state-machine/orchestration-runbook.md) |
-| Repository consistency checks | [check_manual.py](scripts/check_manual.py), [build_task_registry.py](scripts/build_task_registry.py), [task_readiness.py](scripts/task_readiness.py), [scripts README](scripts/README.md) |
+| Repository consistency checks | [check_manual.py](scripts/check_manual.py), [build_task_registry.py](scripts/build_task_registry.py), [generate_derived.py](scripts/generate_derived.py), [task_readiness.py](scripts/task_readiness.py), [scripts README](scripts/README.md) |
+| Project tooling (ledger, tasks, gates, init) | [init_project.py](scripts/init_project.py), [new_task.py](scripts/new_task.py), [check_ledger.py](scripts/check_ledger.py), [check_gate.py](scripts/check_gate.py), [ledger README](ledger-template/README.md) |
+| Agent skills / runtime packaging | [.devin/skills](.devin/skills/), [agents/runtime/](agents/runtime/README.md) |
+| Enforcement hooks | [tool_guard.py](scripts/hooks/tool_guard.py), [tooling governance](agents/tooling-governance.md#enforcement-hooks) |
+| Trivial/small changes | [Fast-track path](agents/protocol/12-fast-track.md) |
+| Manual defects found during projects | [PROCESS-FEEDBACK.md](ledger-template/PROCESS-FEEDBACK.md) |
+| Second worked example | [Worked example: defect fix](workflow/worked-example-defect-fix.md) |
 | Source provenance | [source/README.md](source/README.md), [manifest.json](manifest.json), [REPORT.md](REPORT.md) |
 | Manual amendments and governance | [CONTRIBUTING.md](CONTRIBUTING.md), [AMENDMENT-PROCESS.md](AMENDMENT-PROCESS.md), [CHANGELOG.md](CHANGELOG.md) |
 
@@ -59,14 +65,15 @@ The [task index](TASKS.md) lists generated task cards.
 |---|---|
 | `core/` | Non-negotiables, principles, classifications, evidence, document control |
 | `workflow/` | SDLC phases, task cards, gates, dependencies, state machine, orchestration, and the task registry |
-| `agents/` | Roles, permissions, human authorities, operating model, tooling governance, agent threat model, execution protocol |
+| `agents/` | Roles, permissions, human authorities, operating model, tooling governance, agent threat model, execution protocol, runtime prompts |
 | `skills/` | Competency taxonomy, proficiency levels, assessment rubric, and role minimums |
 | `standards/` | Testing, CI/CD, operations, documentation, improvement, supply chain, agent operations |
 | `tools/` | Technology and tool selection |
 | `templates/` | Reusable evidence, RoE, incident, ADR, CCR, and other templates |
 | `checklists/` | Definitions of done and engineering checklists, including agent ecosystem, gate dossier, supply chain, and data protection |
 | `ledger-template/` | Starter project state and traceability files |
-| `scripts/` | Consistency checks, task registry generator, and readiness helper |
+| `scripts/` | Consistency checks, derived-artifact and registry generators, readiness helper, project ledger tooling, and the tool guard hook |
+| `.devin/skills/` | Agent-native skill entry points (`em-*`) for Devin-compatible agents; install into projects via `init_project.py --with-devin-skills` |
 | `.github/` | CI workflow for manual checks |
 | `source/` | Frozen original generation input and provenance note |
 | `XREF.md` | Map of original numbered sections to generated files |
