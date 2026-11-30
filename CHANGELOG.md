@@ -11,6 +11,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-01
+
+### Added
+
+- **`core/06-agentic-engineering.md`**: agentic engineering principles
+  (AE-01..AE-07) — models-as-dependencies, evals-as-gates, ledger-as-
+  context, budget NFRs, skill authoring contract, structural human
+  oversight, verifiability — complementing NN-01..NN-10 and the agent
+  threat model.
+- **Gate criterion design rules** in `workflow/gates/review-procedure.md`:
+  risk-based (not volume) criteria, baseline-diff for recurring scans,
+  owned+expiring waivers, actionable failures, negative tests.
+- **Agent tooling rows** in `tools/landscape.md`: agent runtime, skills/
+  extensions, MCP servers, model endpoints/gateways, eval harnesses.
+
 ## [1.8.0] - 2026-12-01
 
 ### Added

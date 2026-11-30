@@ -4,7 +4,7 @@
 > engineers that design, build, secure, test, deploy, and operate software.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.8.0-blue.svg)](manifest.json)
+[![Version](https://img.shields.io/badge/version-1.9.0-blue.svg)](manifest.json)
 [![Phases](https://img.shields.io/badge/SDLC%20phases-11-orange.svg)](workflow/phases/)
 [![Tasks](https://img.shields.io/badge/task%20cards-108-orange.svg)](TASKS.md)
 [![Roles](https://img.shields.io/badge/agent%20roles-12-purple.svg)](agents/roles/)
@@ -59,7 +59,7 @@ operations, and improvement.
 | [`SECURITY.md`](SECURITY.md) | Security reporting |
 | [`CODEOWNERS`](CODEOWNERS) | Review ownership |
 | [`AMENDMENT-PROCESS.md`](AMENDMENT-PROCESS.md) | Manual amendment governance |
-| `core/` | Non-negotiables, principles, data classifications, evidence standard |
+| `core/` | Non-negotiables, principles, data classifications, evidence standard, agentic engineering principles |
 | `workflow/` | SDLC phases, task cards, gates, state machine, kickoff, task registry |
 | `agents/` | Role cards, permission tiers, human authorities, agent threat model, execution protocol |
 | `skills/` | Competency taxonomy: 23 skill categories with proficiency levels |

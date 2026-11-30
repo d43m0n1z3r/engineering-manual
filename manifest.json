@@ -1,7 +1,7 @@
 {
   "source": "../manual.md",
   "original_copy": "source/manual.md",
-  "manual_version": "1.8.0",
+  "manual_version": "1.9.0",
   "source_manual_sha256": "673b42f99b70319c8a1366c2178b39606d8302025eaac4f4443c19201acd0143",
   "provenance_note": "source/manual.md is the frozen original generation input; this repository is a living manual and may diverge from it. Post-generation changes are tracked in CHANGELOG.md.",
   "section_files": [
@@ -40,6 +40,7 @@
     "core/03-classifications.md",
     "core/04-evidence-standard.md",
     "core/05-document-architecture.md",
+    "core/06-agentic-engineering.md",
     "references.md",
     "skills/01-computer-science-fundamentals.md",
     "skills/02-programming-languages-and-paradigms.md",

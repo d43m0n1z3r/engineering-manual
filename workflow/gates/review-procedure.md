@@ -22,6 +22,28 @@
 - "Reported, not evidenced" items cannot satisfy a criterion.
 - Restricted evidence is referenced by location, not copied into open storage.
 
+## Designing gate criteria
+
+Criteria are designed once per gate and applied uniformly — a gate whose
+bar moves per submission is not a gate.
+
+- **Gate on risk, not volume.** Criteria reference severity and
+  exploitability/reachability (CVSS class, data classification, blast
+  radius), not raw finding counts. "0 Critical/High" beats "≤ N findings."
+- **Baseline-diff recurring scans.** For continuously-running checks
+  (SAST, SCA, secret scan), the criterion is *no new findings versus the
+  recorded baseline digest*, plus a burn-down plan for the baseline
+  itself. Legacy debt is tracked, not silently ignored.
+- **Every waiver is owned and expires.** Reason, compensating control,
+  owner, expiry, approver — an unexpired waiver is a gate failure, and an
+  expired one re-blocks automatically.
+- **Failures must be actionable.** A rejected criterion names what,
+  where, severity, and the expected remediation — "build failed" is not a
+  gate outcome.
+- **Negative tests where feasible.** Where a control can be tested by
+  attempting the bad thing (unsigned artifact deploy, unscoped token,
+  cross-tenant read), the gate evidence includes the negative result.
+
 ## Decision rules
 
 - PASS requires all required criteria met with current evidence and the named

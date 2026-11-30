@@ -64,7 +64,7 @@ The [task index](TASKS.md) lists generated task cards.
 
 | Directory | Purpose |
 |---|---|
-| `core/` | Non-negotiables, principles, classifications, evidence, document control |
+| `core/` | Non-negotiables, principles, classifications, evidence, document control, agentic engineering principles |
 | `workflow/` | SDLC phases, task cards, gates, dependencies, state machine, orchestration, and the task registry |
 | `agents/` | Roles, permissions, human authorities, operating model, tooling governance, agent threat model, execution protocol, runtime prompts |
 | `skills/` | Competency taxonomy, proficiency levels, assessment rubric, and role minimums |

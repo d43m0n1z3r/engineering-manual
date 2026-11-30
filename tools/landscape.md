@@ -38,3 +38,8 @@
 | Hardening benchmarks | Compliance scanners | CIS-CAT-class tools, OpenSCAP, kube-bench, Lynis | Rec | |
 | Supply chain | Signing and attestation | Sigstore/cosign, in-toto, SLSA tooling | Rec | |
 | Threat modeling | Tools | OWASP Threat Dragon, Microsoft TMT, or docs-as-code | Rec | |
+| Agent runtime | Coding-agent platform | Devin, Claude Code, Codex, Cursor, or equivalent with permission tiers | E (agentic projects) | Must support skill/tool vetting, permission scoping, and audit logging; see agents/tooling-governance.md. |
+| Agent skills and extensions | Skill packages, plugins, hooks | `em-*` skills via init_project.py, Agent Skills format (`SKILL.md`), platform marketplaces | Rec | Vet per checklists/agent-ecosystem.md; pin versions; treat descriptions/output as untrusted. |
+| MCP servers and tool integrations | Tool protocol servers | Official MCP servers, reviewed community servers | Spec | Least-privilege scopes, explicit egress, no secret passthrough. |
+| Model endpoints and gateways | LLM API access | Approved provider endpoints, self-hosted models, LLM gateways with guardrails | E (AI features) | Data classification before egress; versioned models; cost/rate budgets. |
+| Agent evals | Eval harnesses | scripts/run_evals.py (deterministic), promptfoo, LangSmith-class platforms | Rec (AI features) | Deterministic suite in CI; behavioral evals per evals/README.md. |
