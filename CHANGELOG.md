@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-01
+
+### Changed
+
+- **P05-T02 data modeling and ERD**: execution now names DBML as the ERD
+  source of truth, `scripts/nf_check.py` for functional-dependency
+  verification, and the `em-data-model` skill for the end-to-end workflow
+  including DDL drift verification; validation requires the normalization
+  and ERD↔schema drift checks to pass. Task card regenerated.
+
 ## [1.6.0] - 2026-12-01
 
 ### Added

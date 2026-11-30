@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.6.1",
   "generated_by": "scripts/build_task_registry.py",
   "generated_from": "workflow/**/tasks/*.md plus curated orchestration metadata in this script",
   "semantics": {
@@ -1655,7 +1655,7 @@
       "id": "P05-T02",
       "name": "Data modeling and ERD",
       "outputs": "ERD, data dictionary",
-      "validation": "Each table has an owner and a classification. Each REQ-F data need is covered.",
+      "validation": "Each table has an owner and a classification. Each REQ-F data need is covered. The normalization check and the ERD↔schema drift check pass.",
       "card": "workflow/phases/05-database/tasks/P05-T02.md",
       "source": "workflow/phases/05-database/README.md",
       "phase": "P05",
