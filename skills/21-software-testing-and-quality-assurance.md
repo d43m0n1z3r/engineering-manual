@@ -7,3 +7,4 @@
 | End-to-end and UI testing | The stable selectors and the data isolation | Cover the critical journeys reliably | Browser automation | P07 | R: QA L3 | TC |
 | Non-functional testing | Performance, reliability, and accessibility | Model workloads and interpret the results | Load tools, a11y tools | P07 | R: QA L4 | LAB |
 | Defect management and quality metrics | Triage, severity, escape analysis | Maintain the register and the trend reports | Trackers | P07 | R: QA L3 | DOC |
+| Code review practice | Risk-first diff review, checklist disposition (Pass/Fail/N-A), blast-radius and test-coverage analysis, severity-rated findings | Review a PR or commit against the review checklist and produce a recorded verdict | em-code-review, review checklist, git | P08, all phases | M, L3 (all developers). Security paths L4 | CR, PEER |

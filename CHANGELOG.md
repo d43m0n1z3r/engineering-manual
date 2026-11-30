@@ -11,6 +11,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-01
+
+### Added
+
+- **`em-code-review` skill** (`.devin/skills/em-code-review/`):
+  risk-first diff/PR review — checklist disposition (Pass/Fail/N-A),
+  blast-radius and test-coverage analysis, severity-rated findings,
+  recorded verdict. Operationalizes the review half of P08-T01.
+- **`em-supply-chain` skill** (`.devin/skills/em-supply-chain/`):
+  dependency vetting, lockfile integrity, SBOM, signing/provenance,
+  CI hardening, and agent-tooling vetting per P08-T07, P10-T04, P11-T06.
+- **`em-incident-response` skill**
+  (`.devin/skills/em-incident-response/`): IR-plan-governed incident
+  execution — triage, evidence preservation before containment,
+  blameless PIR per P06-T12/P10-T06.
+- **Cat 21 row** for code review practice; `agent-install/AGENTS.md.tmpl`
+  now enumerates all `em-*` entry points including `em-data-model`.
+
 ## [1.6.1] - 2026-12-01
 
 ### Changed
