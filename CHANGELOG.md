@@ -11,6 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-11-30
+
+### Added
+
+- **Graphify knowledge graph integration**: `graphify-out/` added to
+  `.gitignore`, and `.gitattributes` registers the `graphify` merge driver for
+  `graphify-out/graph.json` so concurrent graph rebuilds merge cleanly.
+
+### Fixed
+
+- `REPORT.md` output path corrected to `../engineering-manual`.
+
 ## [1.4.0] - 2026-11-30
 
 ### Added

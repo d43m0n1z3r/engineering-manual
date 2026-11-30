@@ -1,7 +1,7 @@
 # Generation Report
 
 - Input: `../manual.md`
-- Output: `../engineering-manual-1.1.0`
+- Output: `../engineering-manual`
 - Original preserved at: `source/manual.md`
 - Provenance: `source/manual.md` is the frozen original generation input
   (`sha256:673b42f99b70319c8a1366c2178b39606d8302025eaac4f4443c19201acd0143`),
