@@ -1,19 +1,23 @@
 # Agent Ecosystem Checklist
 
 Use before enabling agent skills, MCP servers, plugins, hooks, A2A peers, or
-external model/tool endpoints, and after any change to them.
+external model/tool endpoints, and after any change to them. Record Result
+as Pass / Fail / N-A (N-A needs justification) and cite evidence per
+`checklists/README.md`.
 
-- [ ] Tooling Register entry exists with source, version/SHA, owner, permissions, egress, and status.
-- [ ] Provenance reviewed: official source, signed package, or documented fork.
-- [ ] Version pinned to commit SHA, immutable tag, or digest.
-- [ ] Permissions are least-privilege; no wildcard scopes or token passthrough.
-- [ ] Dependencies inventoried and reviewed.
-- [ ] Network egress endpoints explicit and approved.
-- [ ] Tool descriptions/schemas/return values treated as untrusted input.
-- [ ] No secrets or Restricted data required for normal operation.
-- [ ] Data classification decided before sending data to the tool/endpoint.
-- [ ] Approval recorded for installation/enablement and for material changes.
-- [ ] Sandbox/restriction applied where supported.
-- [ ] Removal/disable procedure tested.
-- [ ] Logging captures tool name, destination class, data class, decision, and approval ref.
-- [ ] Change-detection/rug-pull monitoring configured or scheduled.
+| # | Item | Result | Evidence |
+|---|---|---|---|
+| 1 | Tooling Register entry exists with source, version/SHA, owner, permissions, egress, and status | | |
+| 2 | Provenance reviewed: official source, signed package, or documented fork | | |
+| 3 | Version pinned to commit SHA, immutable tag, or digest | | |
+| 4 | Permissions are least-privilege; no wildcard scopes or token passthrough | | |
+| 5 | Dependencies inventoried and reviewed | | |
+| 6 | Network egress endpoints explicit and approved | | |
+| 7 | Tool descriptions/schemas/return values treated as untrusted input | | |
+| 8 | No secrets or Restricted data required for normal operation | | |
+| 9 | Data classification decided before sending data to the tool/endpoint | | |
+| 10 | Approval recorded for installation/enablement and for material changes | | |
+| 11 | Sandbox/restriction applied where supported | | |
+| 12 | Removal/disable procedure tested | | |
+| 13 | Logging captures tool name, destination class, data class, decision, and approval ref | | |
+| 14 | Change-detection/rug-pull monitoring configured or scheduled | | |

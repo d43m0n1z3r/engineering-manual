@@ -232,12 +232,18 @@ def check_agent_packaging() -> None:
 
 
 def check_checklists_and_secrets() -> None:
+    # Checklist format standard (checklists/README.md): every checklist is a
+    # table with Result (Pass/Fail/N-A) and Evidence columns. Bare "- [ ]"
+    # items are not part of the format.
     for path in sorted((ROOT / "checklists").glob("*.md")):
         if path.name == "README.md":
             continue
-        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            if line.count("- [ ]") > 1 or line.count("- [x]") > 1 or line.count("- [X]") > 1:
-                fail(f"{rel(path)}:{lineno}: multiple checklist items on one line")
+        text = path.read_text(encoding="utf-8")
+        rel_path = rel(path)
+        if "- [ ]" in text or "- [x]" in text or "- [X]" in text:
+            fail(f"{rel_path}: legacy checkbox item; use the Result/Evidence table format")
+        if not re.search(r"^\|.*\bResult\b.*\bEvidence\b", text, re.MULTILINE):
+            fail(f"{rel_path}: missing Result/Evidence table header")
 
     secret_patterns = [
         r"-----BEGIN [A-Z ]*PRIVATE KEY-----",

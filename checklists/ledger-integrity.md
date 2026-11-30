@@ -1,15 +1,19 @@
 # Ledger and Evidence Integrity Checklist
 
-Use at task handoff, gate review, and periodic audit.
+Use at task handoff, gate review, and periodic audit. Record Result as
+Pass / Fail / N-A (N-A needs justification) and cite evidence per
+`checklists/README.md`.
 
-- [ ] `STATE.md` reflects current phase, tasks, gates, blockers, and next actions.
-- [ ] Task statuses match evidence; no VERIFIED/DONE without evidence.
-- [ ] Evidence records contain required fields and immutable locations.
-- [ ] Evidence is not stale relative to the commit/artifact it references.
-- [ ] RTM has no unexplained orphans for the reviewed scope.
-- [ ] Assumptions, decisions, defects, incidents, and risks are current.
-- [ ] Logs are append-only and free of secrets/Restricted data.
-- [ ] Restricted records are in approved restricted storage with access logging.
-- [ ] Handoffs include artifacts, evidence, limitations, and verification steps.
-- [ ] Graphify/agent memory refreshed when configured.
-- [ ] No evidence, logs, or findings were deleted to simplify a result.
+| # | Item | Result | Evidence |
+|---|---|---|---|
+| 1 | `STATE.md` reflects current phase, tasks, gates, blockers, and next actions | | |
+| 2 | Task statuses match evidence; no VERIFIED/DONE without evidence | | |
+| 3 | Evidence records contain required fields and immutable locations | | |
+| 4 | Evidence is not stale relative to the commit/artifact it references | | |
+| 5 | RTM has no unexplained orphans for the reviewed scope | | |
+| 6 | Assumptions, decisions, defects, incidents, and risks are current | | |
+| 7 | Logs are append-only and free of secrets/Restricted data | | |
+| 8 | Restricted records are in approved restricted storage with access logging | | |
+| 9 | Handoffs include artifacts, evidence, limitations, and verification steps | | |
+| 10 | Graphify/agent memory refreshed when configured | | |
+| 11 | No evidence, logs, or findings were deleted to simplify a result | | |

@@ -11,6 +11,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-01
+
+### Added
+
+- **`checklists/api-security.md`**: OWASP API Security Top 10 (2023)
+  checklist — BOLA/BOPLA, authN/session, rate/resource limits, injection,
+  inventory management — complementing the functional `backend-api.md`.
+- **`checklists/llm-security.md`**: OWASP Top 10 for LLM Applications
+  (2025) checklist — prompt injection, excessive agency, tool-use gates,
+  model supply chain, vector-store isolation, eval requirements.
+
+### Changed
+
+- **Checklist format standard**: all 15 recordable checklists converted
+  from `- [ ]` items to `| # | Item | Result | Evidence |` tables —
+  explicit Pass/Fail/N-A with mandatory evidence citation and N-A
+  justification, per `checklists/README.md`. `check_manual.py` now
+  enforces the table format and rejects legacy checkbox items.
+
 ## [1.7.0] - 2026-12-01
 
 ### Added
