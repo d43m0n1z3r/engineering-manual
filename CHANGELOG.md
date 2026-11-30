@@ -11,6 +11,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-01
+
+### Added
+
+- **`em-data-model` skill** (`.devin/skills/em-data-model/`): end-to-end
+  data-modeling workflow — conceptual → logical → physical, FD-spec-driven
+  normalization, DBML source of truth, DDL drift verification, evidence.
+- **`scripts/nf_check.py`**: stdlib-only normalization checker — candidate
+  keys, minimal cover, 1NF–3NF/BCNF analysis, and 3NF synthesis
+  decomposition from a JSON FD spec; `--target` gate for CI.
+- **Cat 7 skill rows** for ERD/data modeling (DBML), normalization analysis
+  (1NF–3NF), and schema drift checking; §19.6 database checklist expanded
+  with verifiable ERD/normalization/drift items.
+
 ## [1.5.0] - 2026-11-30
 
 ### Added
