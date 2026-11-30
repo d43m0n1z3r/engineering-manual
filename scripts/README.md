@@ -28,6 +28,7 @@ All accept `--project DIR` (a dir with `STATE.md` or `ledger/STATE.md`) or
 `--ledger PATH`.
 
 - `init_project.py TARGET [--ledger NAME] [--with-skills] [--harnesses LIST]
+  [--profile minimal|standard|full] [--with-graphify]
   [--with-agent-instructions|--no-agent-instructions] [--with-devin-skills]
   [--force]` scaffolds `ledger-template/` into a project, creates `TASKS/`
   and `GATES/`, appends `.gitignore` entries for `RESTRICTED/` and
@@ -39,7 +40,14 @@ All accept `--project DIR` (a dir with `STATE.md` or `ledger/STATE.md`) or
   frontmatter adapted per harness, plus a managed `em` block in the project
   `AGENTS.md` and pointer files for Copilot (`.github/copilot-instructions.md`)
   and Gemini CLI (`GEMINI.md`). `--with-devin-skills` remains as a
-  devin-only alias.
+  devin-only alias. `--profile` filters which approved `contrib/skills/`
+  entries install (minimal = em-* only); `--with-graphify` installs the
+  graphify git hooks when the CLI is present.
+- `skill_registry.py validate` checks `contrib/skills/registry.json` and
+  every vendored skill (frontmatter spec, vetting record, pinned SHA).
+  `install PROJECT --profile P` copies approved contrib skills into a
+  project's harness dirs; `sync-check [NAME]` reports upstream drift vs
+  the pinned SHA. See `contrib/skills/UPDATING.md`.
 - `task_readiness.py --project DIR` computes READY tasks from the project's
   `STATE.md` plus `workflow/task-registry.json`. Explicit
   `--verified/--claimed/--approved-gates` flags still work and merge with

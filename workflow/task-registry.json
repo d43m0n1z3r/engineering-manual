@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "2.0.0",
   "generated_by": "scripts/build_task_registry.py",
   "generated_from": "workflow/**/tasks/*.md plus curated orchestration metadata in this script",
   "semantics": {

@@ -52,6 +52,23 @@ descriptions/schemas, or suspicious behavior.
 - A compromised or suspicious tool is suspended, evidence is preserved, and the
   incident is reported to the Security Authority.
 
+## Curated external skills (`contrib/skills/`)
+
+Open-source Agent Skills may enter a project only through the curated
+supply chain in `contrib/skills/` — never by ad-hoc copy or marketplace
+install:
+
+- `registry.json` is the machine-readable manifest; only `status:
+  approved` entries install, filtered by `--profile`.
+- Every entry is pinned to a full upstream commit SHA and carries a
+  `VETTING.md` record per `contrib/skills/VETTING-TEMPLATE.md` (component-
+  level risk review, license, egress, EM adaptations).
+- Upstream drift is checked with `python3 scripts/skill_registry.py
+  sync-check`; every update is re-vetted before `pinned_sha` is bumped —
+  see `contrib/skills/UPDATING.md`.
+- `scripts/check_manual.py` fails on registry/vetting violations, so an
+  unvetted or unpinned skill cannot land in the manual unnoticed.
+
 ## Enforcement hooks
 
 Hooks are the mechanism that makes non-negotiables enforceable rather than

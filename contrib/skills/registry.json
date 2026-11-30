@@ -1,0 +1,38 @@
+{
+  "comment": "Tier-1 curated external skills. Only status=approved entries install via init_project.py --with-skills. See UPDATING.md and VETTING-TEMPLATE.md.",
+  "skills": [
+    {
+      "name": "differential-review",
+      "description": "Security-focused differential review of code changes — blast radius, test coverage, git-history context",
+      "upstream": "https://github.com/trailofbits/skills",
+      "upstream_path": "plugins/differential-review/skills/differential-review",
+      "pinned_sha": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "license": "CC-BY-SA-4.0",
+      "categories": ["security", "code-review"],
+      "profiles": ["standard", "full"],
+      "status": "approved"
+    },
+    {
+      "name": "cvss-scoring",
+      "description": "CVSS v4.0 vector production from vulnerability descriptions",
+      "upstream": "https://github.com/trailofbits/skills",
+      "upstream_path": "plugins/cvss-scoring/skills/cvss-scoring",
+      "pinned_sha": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "license": "CC-BY-SA-4.0",
+      "categories": ["security"],
+      "profiles": ["standard", "full"],
+      "status": "approved"
+    },
+    {
+      "name": "webapp-testing",
+      "description": "Playwright-based local web application testing toolkit",
+      "upstream": "https://github.com/anthropics/skills",
+      "upstream_path": "skills/webapp-testing",
+      "pinned_sha": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "license": "Apache-2.0",
+      "categories": ["testing", "frontend"],
+      "profiles": ["standard", "full"],
+      "status": "approved"
+    }
+  ]
+}

@@ -261,6 +261,23 @@ def check_checklists_and_secrets() -> None:
                 fail(f"{rel(path)}: possible secret pattern {pat}")
 
 
+def check_skill_registry() -> None:
+    """Validate contrib/skills registry via skill_registry.py."""
+    import subprocess
+    script = ROOT / "scripts" / "skill_registry.py"
+    if not script.is_file():
+        return
+    proc = subprocess.run(
+        [sys.executable, str(script), "--manual", str(ROOT), "validate"],
+        capture_output=True, text=True,
+    )
+    if proc.returncode != 0:
+        for line in proc.stderr.splitlines():
+            fail(line)
+        if not proc.stderr.strip():
+            fail("skill_registry.py validate failed")
+
+
 def main() -> int:
     check_manifest()
     check_counts()
@@ -270,6 +287,7 @@ def main() -> int:
     check_registry(card_ids)
     check_agent_packaging()
     check_checklists_and_secrets()
+    check_skill_registry()
 
     if errors:
         print(f"FAILED: {len(errors)} issue(s)")

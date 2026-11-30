@@ -52,6 +52,7 @@ The [task index](TASKS.md) lists generated task cards.
 | Repository consistency checks | [check_manual.py](scripts/check_manual.py), [build_task_registry.py](scripts/build_task_registry.py), [generate_derived.py](scripts/generate_derived.py), [task_readiness.py](scripts/task_readiness.py), [scripts README](scripts/README.md) |
 | Project tooling (ledger, tasks, gates, init) | [init_project.py](scripts/init_project.py), [new_task.py](scripts/new_task.py), [check_ledger.py](scripts/check_ledger.py), [check_gate.py](scripts/check_gate.py), [ledger README](ledger-template/README.md) |
 | Agent skills / runtime packaging | [.devin/skills](.devin/skills/), [agents/runtime/](agents/runtime/README.md), [QUICKSTART.md](QUICKSTART.md) |
+| Using EM end-to-end (lifecycle, skills, profiles) | [USAGE.md](USAGE.md) |
 | Process evals | [evals/README.md](evals/README.md), [run_evals.py](scripts/run_evals.py) |
 | Enforcement hooks | [tool_guard.py](scripts/hooks/tool_guard.py), [tooling governance](agents/tooling-governance.md#enforcement-hooks) |
 | Trivial/small changes | [Fast-track path](agents/protocol/12-fast-track.md) |

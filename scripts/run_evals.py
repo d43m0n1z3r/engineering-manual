@@ -151,6 +151,44 @@ def s_agents_md_idempotent():
         check("agents-md-single-block", text.count("<!-- em:begin -->") == 1)
 
 
+def s_skill_registry():
+    res = run("skill_registry.py", "--manual", str(ROOT), "validate")
+    check("registry-validates", res.returncode == 0, res.stderr)
+
+    # minimal profile: em-* only, no contrib skills
+    td = tempfile.TemporaryDirectory()
+    proj_min = Path(td.name) / "min"
+    res = run("init_project.py", str(proj_min), "--with-skills",
+              "--harnesses", "devin", "--profile", "minimal")
+    with td:
+        check("minimal-init-ok", res.returncode == 0, res.stderr)
+        check("minimal-no-contrib",
+              not (proj_min / ".devin/skills/differential-review").exists())
+        min_md = (proj_min / "AGENTS.md").read_text()
+        check("minimal-no-contrib-bullet", "Curated contrib skills" not in min_md)
+
+    # standard profile: approved contrib skills installed, VETTING.md excluded
+    td2 = tempfile.TemporaryDirectory()
+    proj = Path(td2.name) / "proj"
+    res = run("init_project.py", str(proj), "--with-skills",
+              "--harnesses", "devin", "--profile", "standard")
+    with td2:
+        check("standard-init-ok", res.returncode == 0, res.stderr)
+        for skill in ("differential-review", "cvss-scoring", "webapp-testing"):
+            check(f"contrib-present-{skill}",
+                  (proj / f".devin/skills/{skill}/SKILL.md").exists())
+        check("vetting-not-installed",
+              not (proj / ".devin/skills/differential-review/VETTING.md").exists())
+        fm = (proj / ".devin/skills/cvss-scoring/SKILL.md").read_text()
+        check("contrib-frontmatter-ok",
+              "name: cvss-scoring" in fm and "- read" in fm)
+        md = (proj / "AGENTS.md").read_text()
+        check("contrib-routing-bullet",
+              "Curated contrib skills installed" in md
+              and "`cvss-scoring`" in md
+              and "em-*` skills govern" in md)
+
+
 def s_tool_guard_blocks():
     payload = json.dumps({"tool_name": "write", "tool_input": {"file_path": "a.py", "content": "k='AKIAIOSFODNN7EXAMPLE'"}})
     out = run("hooks/tool_guard.py", stdin=payload)
@@ -171,6 +209,7 @@ SCENARIOS = [
     ("task-schema-instantiation", s_task_schema_instantiation),
     ("multi-harness-install", s_multi_harness_install),
     ("agents-md-idempotent", s_agents_md_idempotent),
+    ("skill-registry", s_skill_registry),
     ("tool-guard", s_tool_guard_blocks),
 ]
 

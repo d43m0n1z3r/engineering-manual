@@ -11,6 +11,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-01
+
+### Changed
+
+- **Task-to-skill wiring**: P08-T01 names `em-code-review` +
+  `checklists/code-review.md`, P08-T07 names `em-supply-chain` +
+  `checklists/supply-chain.md`, P10-T06 and P06-T12 name
+  `em-incident-response` as the live-incident executor of the IR plan.
+  Task cards regenerated.
+
+### Added
+
+- **USAGE.md** — end-to-end usage guide: mental model, install flags
+  (`--profile`, `--with-graphify`, `--harnesses`), lifecycle walkthrough
+  (kickoff → task loop → gates → release/ops), the two-tier skills model
+  (`em-*` authoritative vs vetted contrib), routing precedence, and
+  mid-project skill refresh. QUICKSTART.md updated for profiles/contrib and
+  indexed in INDEX.md.
+
+- **Curated external skill supply chain** (`contrib/skills/`): Tier-1
+  vendored Agent Skills pinned to upstream SHAs with per-skill
+  `VETTING.md` records. Pilot entries: `differential-review` and
+  `cvss-scoring` (Trail of Bits, CC-BY-SA-4.0) and `webapp-testing`
+  (Anthropic, Apache-2.0). `scripts/skill_registry.py` provides
+  `validate` (wired into `check_manual.py`), `install`, and
+  `sync-check` for upstream drift. `init_project.py --with-skills`
+  gains `--profile minimal|standard|full` (contrib filtering) and
+  `--with-graphify` (opt-in git hooks for knowledge-graph refresh).
+  Update procedure in `contrib/skills/UPDATING.md`.
+
 ## [1.9.0] - 2026-12-01
 
 ### Added

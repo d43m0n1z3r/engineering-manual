@@ -154,8 +154,11 @@ def install_skills(
     manual_root: Path,
     ledger_dir_name: str,
     harnesses: list[str],
+    profile: str = "standard",
 ) -> list[Path]:
-    """Copy em-* skills into each harness's skill dir with token substitution."""
+    """Copy em-* skills (Tier 0) and approved contrib skills (Tier 1,
+    filtered by ``profile``) into each harness's skill dir with token
+    substitution."""
     if not SKILLS_SRC.is_dir():
         raise SystemExit(f"skills template dir missing: {SKILLS_SRC}")
 
@@ -186,7 +189,19 @@ def install_skills(
                 text = transform_frontmatter(text, harness)
                 dest.write_text(text, encoding="utf-8")
                 written.append(dest)
-    return written
+
+    # Tier-1 curated external skills (contrib/skills, approved + profile match)
+    contrib_names: list[str] = []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import skill_registry  # noqa: E402
+        contrib, contrib_names = skill_registry.install(
+            manual_root, project, ledger_dir_name, harnesses, profile
+        )
+        written.extend(contrib)
+    except Exception as exc:  # contrib install must not break em-* install
+        print(f"warning: contrib skill install skipped ({exc})", file=sys.stderr)
+    return written, contrib_names
 
 
 POINTER_TEXT = (
@@ -196,7 +211,12 @@ POINTER_TEXT = (
 )
 
 
-def install_agent_instructions(project: Path, manual_root: Path, ledger_dir_name: str) -> list[Path]:
+def install_agent_instructions(
+    project: Path,
+    manual_root: Path,
+    ledger_dir_name: str,
+    contrib_skills: list[str] | None = None,
+) -> list[Path]:
     """Install the managed AGENTS.md block and pointer files for agents that
     read instruction files rather than (or in addition to) SKILL.md skills."""
     try:
@@ -206,10 +226,22 @@ def install_agent_instructions(project: Path, manual_root: Path, ledger_dir_name
 
     if not AGENTS_TMPL.is_file():
         raise SystemExit(f"agent instructions template missing: {AGENTS_TMPL}")
+    if contrib_skills:
+        names = ", ".join(f"`{n}`" for n in contrib_skills)
+        contrib_bullet = (
+            "- Curated contrib skills installed: " + names + ". They provide\n"
+            "  domain depth only — the `em-*` skills govern. When a task\n"
+            "  matches both, run the `em-*` workflow and invoke the contrib\n"
+            "  skill for its specialty; when routing is ambiguous, prefer\n"
+            "  the `em-*` skill."
+        )
+    else:
+        contrib_bullet = ""
     block = (
         AGENTS_TMPL.read_text(encoding="utf-8")
         .replace("{MANUAL}", manual_token)
         .replace("{LEDGER}", ledger_dir_name)
+        .replace("{CONTRIB_BULLET}", contrib_bullet)
     )
 
     written: list[Path] = []
@@ -253,8 +285,16 @@ def main() -> int:
     ap.add_argument("--harnesses", default="all",
                     help="comma-separated harnesses for --with-skills: "
                          + ",".join(ALL_HARNESSES) + ",all (default: all)")
+    ap.add_argument("--profile", default="standard",
+                    choices=["minimal", "standard", "full"],
+                    help="contrib skill profile for --with-skills: minimal = em-* only, "
+                         "standard/full = approved contrib skills matching the profile")
     ap.add_argument("--with-devin-skills", action="store_true",
                     help="deprecated alias: --with-skills --harnesses devin")
+    ap.add_argument("--with-graphify", action="store_true",
+                    help="install graphify git hooks for knowledge-graph auto-refresh "
+                         "(requires the graphify CLI; run `graphify <project>` for the "
+                         "initial build)")
     ap.add_argument("--with-agent-instructions", action=argparse.BooleanOptionalAction,
                     default=None,
                     help="install the managed AGENTS.md block plus Copilot/Gemini "
@@ -297,16 +337,46 @@ def main() -> int:
     if instructions is None:
         instructions = skills_requested
 
+    contrib_names: list[str] = []
     if skills_requested:
         if not harnesses:
             raise SystemExit("no harnesses selected; pass --harnesses or use 'all'")
         ordered = [h for h in ALL_HARNESSES if h in harnesses]
-        written = install_skills(project, manual_root, args.ledger, ordered)
+        written, contrib_names = install_skills(
+            project, manual_root, args.ledger, ordered, args.profile
+        )
         dirs = ", ".join(str(project / HARNESS_DIRS[h]) for h in ordered)
-        print(f"installed {len(written)} skill files under {dirs}")
+        print(f"installed {len(written)} skill files under {dirs} "
+              f"({len(contrib_names)} contrib skills, profile={args.profile})")
+
+    if args.with_graphify:
+        import shutil
+        import subprocess
+        graphify = shutil.which("graphify")
+        if not (project / ".git").exists():
+            print("note: --with-graphify skipped — project is not a git "
+                  "repository; run `git init` then `graphify hook install`",
+                  file=sys.stderr)
+        elif graphify:
+            proc = subprocess.run(
+                [graphify, "hook", "install"], cwd=project,
+                capture_output=True, text=True,
+            )
+            if proc.returncode == 0:
+                print("graphify hooks installed (post-commit/checkout/merge/rewrite)")
+            else:
+                print(f"warning: graphify hook install failed: {proc.stderr.strip()}",
+                      file=sys.stderr)
+        else:
+            print("warning: graphify CLI not found — install with "
+                  "`pipx install graphifyy` (or `pip install graphifyy`), then run "
+                  "`graphify hook install` and `graphify <project>`", file=sys.stderr)
+        print("  next: graphify " + str(project) + "   # initial graph build")
 
     if instructions:
-        written = install_agent_instructions(project, manual_root, args.ledger)
+        written = install_agent_instructions(
+            project, manual_root, args.ledger, contrib_names
+        )
         print(f"installed agent instructions: {', '.join(str(p.relative_to(project)) for p in written)}")
 
     print("\nNext steps:")

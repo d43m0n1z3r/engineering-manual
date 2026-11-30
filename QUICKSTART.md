@@ -8,7 +8,7 @@ with whichever agentic coding tool you already use.
 From a clone of this repository:
 
 ```bash
-python3 scripts/init_project.py /path/to/your-project --with-skills
+python3 scripts/init_project.py /path/to/your-project --with-skills --profile standard
 ```
 
 This scaffolds the project ledger (`ledger/STATE.md`, `TASKS/`, `GATES/`,
@@ -16,11 +16,17 @@ This scaffolds the project ledger (`ledger/STATE.md`, `TASKS/`, `GATES/`,
 
 | Target | Who uses it |
 |---|---|
-| `.agents/skills/em-*/` | Codex, Cursor, Cline, OpenCode, Zed, and other Agent-Skills-compatible tools |
-| `.claude/skills/em-*/` | Claude Code (tool permissions mapped automatically) |
-| `.devin/skills/em-*/` | Devin |
-| `AGENTS.md` managed block | Any agent that reads `AGENTS.md` (Codex, Cursor, opencode, …) |
+| `.agents/skills/em-*/` + contrib | Codex, Cursor, Cline, OpenCode, Zed, and other Agent-Skills-compatible tools |
+| `.claude/skills/em-*/` + contrib | Claude Code (tool permissions mapped automatically) |
+| `.devin/skills/em-*/` + contrib | Devin |
+| `AGENTS.md` managed block | Any agent that reads `AGENTS.md` (Codex, Cursor, opencode, …) — includes the `em-*` vs contrib routing rule |
 | `.github/copilot-instructions.md`, `GEMINI.md` | GitHub Copilot, Gemini CLI (created only if absent) |
+
+`--profile minimal` installs only the `em-*` skills; `standard`/`full` also
+install the vetted contrib skills from `contrib/skills/`. Add
+`--with-graphify` to install knowledge-graph git hooks (opt-in — see
+[USAGE.md](USAGE.md#graphify-optional)). For the full lifecycle and how the
+two skill tiers interact, read [USAGE.md](USAGE.md).
 
 Pick a subset with `--harnesses agents,claude`, skip the instruction files
 with `--no-agent-instructions`, or install instructions only with
@@ -28,7 +34,7 @@ with `--no-agent-instructions`, or install instructions only with
 
 ### Alternative: skills CLI / plugin
 
-If you don't want to run the installer, the six `em-*` skills are standard
+If you don't want to run the installer, the `em-*` skills are standard
 `SKILL.md` files:
 
 ```bash
@@ -57,7 +63,10 @@ else BLOCKED.
 
 Tell your agent: *"Run the Engineering Manual kickoff"* — or invoke the
 `em-kickoff` skill directly. After G0 is approved, `em-sdlc` routes each
-task through `em-task`, `em-security`, `em-gate`, or `em-fast-track`.
+task through `em-task`, `em-security`, `em-gate`, `em-code-review`,
+`em-supply-chain`, or `em-fast-track`; contrib skills (when installed) add
+domain depth under the `em-*` precedence rule. See [USAGE.md](USAGE.md) for
+the full loop.
 
 For trivial changes use `em-fast-track`; for gate reviews use `em-gate`.
 

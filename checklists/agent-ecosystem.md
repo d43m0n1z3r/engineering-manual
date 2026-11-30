@@ -21,3 +21,4 @@ as Pass / Fail / N-A (N-A needs justification) and cite evidence per
 | 12 | Removal/disable procedure tested | | |
 | 13 | Logging captures tool name, destination class, data class, decision, and approval ref | | |
 | 14 | Change-detection/rug-pull monitoring configured or scheduled | | |
+| 15 | External skills enter only via `contrib/skills/` registry (approved status, pinned SHA, VETTING.md present) | | |
