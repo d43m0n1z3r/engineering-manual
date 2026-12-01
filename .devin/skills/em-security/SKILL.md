@@ -1,6 +1,6 @@
 ---
 name: em-security
-description: Phase 06 security engineering and validation — threat model, authZ matrix, abuse cases, ASVS mapping, RoE-governed offensive testing (G7)
+description: Phase 06 security engineering and validation — threat model, authZ matrix, abuse cases, ASVS mapping, RoE-governed offensive testing (G7). Covers adversarial/LLM security per checklists/llm-security.md; for model quality, evals, and lifecycle use em-aiml.
 argument-hint: "<security task or assessment scope>"
 allowed-tools:
   - read

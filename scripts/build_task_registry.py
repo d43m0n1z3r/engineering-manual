@@ -59,7 +59,7 @@ PHASES = {
     "P06": (
         "workflow/phases/06-security",
         "security-engineer",
-        ["security-engineer", "penetration-tester", "devops-engineer", "technical-reviewer"],
+        ["security-engineer", "penetration-tester", "ai-ml-engineer", "devops-engineer", "technical-reviewer"],
         [11, 14, 15, 16, 17, 18, 19, 20, 26],
     ),
     "P07": (
@@ -96,8 +96,8 @@ PHASES = {
 
 TASK_COUNTS = {
     "X-KICKOFF": 5,
-    "P01": 9, "P02": 9, "P03": 9, "P04": 10, "P05": 9, "P06": 13,
-    "P07": 9, "P08": 11, "P09": 8, "P10": 9, "P11": 8,
+    "P01": 9, "P02": 9, "P03": 9, "P04": 10, "P05": 9, "P06": 14,
+    "P07": 9, "P08": 11, "P09": 8, "P10": 10, "P11": 8,
 }
 
 BUILD_PHASES = {"P03", "P04", "P05"}
@@ -200,6 +200,9 @@ def orchestration(task_id: str) -> dict:
             gates = ["G3"]
             if seq == 13:
                 feeds = ["G7"]
+            if seq == 14:
+                deps = ["P06-T04", "P02-T09"]
+                human = "Security Authority per finding class"
     elif phase == "P07":
         deps = ["P03-T09", "P04-T10", "P05-T09"]
         if task_id == "P07-T05":

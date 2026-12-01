@@ -51,8 +51,8 @@ def check_counts() -> None:
     if len(skills) != 26:
         fail(f"expected 26 skill category files, found {len(skills)}")
     tasks = list(ROOT.glob("workflow/**/tasks/*.md"))
-    if len(tasks) != 109:
-        fail(f"expected 109 task cards, found {len(tasks)}")
+    if len(tasks) != 111:
+        fail(f"expected 111 task cards, found {len(tasks)}")
     roles = [p for p in (ROOT / "agents" / "roles").glob("*.md") if p.name != "README.md"]
     if len(roles) != 13:
         fail(f"expected 13 role cards, found {len(roles)}")

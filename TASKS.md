@@ -79,6 +79,7 @@ Read each card's linked phase and source section before execution.
 - [P06-T11](workflow/phases/06-security/tasks/P06-T11.md)
 - [P06-T12](workflow/phases/06-security/tasks/P06-T12.md)
 - [P06-T13](workflow/phases/06-security/tasks/P06-T13.md)
+- [P06-T14](workflow/phases/06-security/tasks/P06-T14.md)
 
 ## P07
 
@@ -128,6 +129,7 @@ Read each card's linked phase and source section before execution.
 - [P10-T07](workflow/phases/10-operations/tasks/P10-T07.md)
 - [P10-T08](workflow/phases/10-operations/tasks/P10-T08.md)
 - [P10-T09](workflow/phases/10-operations/tasks/P10-T09.md)
+- [P10-T10](workflow/phases/10-operations/tasks/P10-T10.md)
 
 ## P11
 

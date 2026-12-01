@@ -4,9 +4,9 @@
 > engineers that design, build, secure, test, deploy, and operate software.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.5.0-blue.svg)](manifest.json)
+[![Version](https://img.shields.io/badge/version-2.6.0-blue.svg)](manifest.json)
 [![Phases](https://img.shields.io/badge/SDLC%20phases-11-orange.svg)](workflow/phases/)
-[![Tasks](https://img.shields.io/badge/task%20cards-109-orange.svg)](TASKS.md)
+[![Tasks](https://img.shields.io/badge/task%20cards-111-orange.svg)](TASKS.md)
 [![Roles](https://img.shields.io/badge/agent%20roles-13-purple.svg)](agents/roles/)
 [![Gates](https://img.shields.io/badge/quality%20gates-G0--G10-red.svg)](workflow/gates/)
 [![Security](https://img.shields.io/badge/security-integrated-e11d48.svg)](workflow/phases/06-security/)
@@ -24,7 +24,7 @@ The Engineering Manual fixes that. It turns software delivery into a
 **predictable, auditable, and secure** pipeline:
 
 - **Phases (01–11)** break work into stages with defined deliverables.
-- **109 task cards** are atomic work units with explicit inputs, outputs,
+- **111 task cards** are atomic work units with explicit inputs, outputs,
   validation, and failure handling.
 - **Gates (G0–G10)** are mandatory checkpoints — no gate, no progress.
 - **13 agent roles** are permission-scoped actors: orchestrator, architect,
@@ -48,7 +48,7 @@ operations, and improvement.
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Entry point and core obligations for agents |
 | [`INDEX.md`](INDEX.md) | Context-loading guide and directory map |
-| [`TASKS.md`](TASKS.md) | Task-card index (109 cards) |
+| [`TASKS.md`](TASKS.md) | Task-card index (111 cards) |
 | [`workflow/task-registry.json`](workflow/task-registry.json) | Machine-readable task/gate registry |
 | [`XREF.md`](XREF.md) | Original section cross-reference |
 | [`REPORT.md`](REPORT.md) | Generation report and known limitations |

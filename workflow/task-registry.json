@@ -1,5 +1,5 @@
 {
-  "version": "2.5.0",
+  "version": "2.6.0",
   "generated_by": "scripts/build_task_registry.py",
   "generated_from": "workflow/**/tasks/*.md plus curated orchestration metadata in this script",
   "semantics": {
@@ -2070,6 +2070,7 @@
       "roles": [
         "security-engineer",
         "penetration-tester",
+        "ai-ml-engineer",
         "devops-engineer",
         "technical-reviewer"
       ],
@@ -2106,6 +2107,7 @@
       "roles": [
         "security-engineer",
         "penetration-tester",
+        "ai-ml-engineer",
         "devops-engineer",
         "technical-reviewer"
       ],
@@ -2142,6 +2144,7 @@
       "roles": [
         "security-engineer",
         "penetration-tester",
+        "ai-ml-engineer",
         "devops-engineer",
         "technical-reviewer"
       ],
@@ -2178,6 +2181,7 @@
       "roles": [
         "security-engineer",
         "penetration-tester",
+        "ai-ml-engineer",
         "devops-engineer",
         "technical-reviewer"
       ],
@@ -2215,6 +2219,7 @@
       "roles": [
         "security-engineer",
         "penetration-tester",
+        "ai-ml-engineer",
         "devops-engineer",
         "technical-reviewer"
       ],
@@ -2249,6 +2254,7 @@
       "roles": [
         "security-engineer",
         "penetration-tester",
+        "ai-ml-engineer",
         "devops-engineer",
         "technical-reviewer"
       ],
@@ -2283,6 +2289,7 @@
       "roles": [
         "security-engineer",
         "penetration-tester",
+        "ai-ml-engineer",
         "devops-engineer",
         "technical-reviewer"
       ],
@@ -2317,6 +2324,7 @@
       "roles": [
         "security-engineer",
         "penetration-tester",
+        "ai-ml-engineer",
         "devops-engineer",
         "technical-reviewer"
       ],
@@ -2351,6 +2359,7 @@
       "roles": [
         "security-engineer",
         "penetration-tester",
+        "ai-ml-engineer",
         "devops-engineer",
         "technical-reviewer"
       ],
@@ -2385,6 +2394,7 @@
       "roles": [
         "security-engineer",
         "penetration-tester",
+        "ai-ml-engineer",
         "devops-engineer",
         "technical-reviewer"
       ],
@@ -2421,6 +2431,7 @@
       "roles": [
         "security-engineer",
         "penetration-tester",
+        "ai-ml-engineer",
         "devops-engineer",
         "technical-reviewer"
       ],
@@ -2457,6 +2468,7 @@
       "roles": [
         "security-engineer",
         "penetration-tester",
+        "ai-ml-engineer",
         "devops-engineer",
         "technical-reviewer"
       ],
@@ -2493,6 +2505,7 @@
       "roles": [
         "security-engineer",
         "penetration-tester",
+        "ai-ml-engineer",
         "devops-engineer",
         "technical-reviewer"
       ],
@@ -2517,6 +2530,44 @@
         "G7"
       ],
       "human_approval": ""
+    },
+    {
+      "id": "P06-T14",
+      "name": "Adversarial AI/ML testing",
+      "outputs": "Adversarial test log, AI findings (severity, OWASP/ATLAS mapping), eval regression results",
+      "validation": "Every in-scope AI surface is tested or marked out-of-scope with reason; findings dispositioned per P06-T10; eval suite updated with new adversarial cases.",
+      "card": "workflow/phases/06-security/tasks/P06-T14.md",
+      "source": "workflow/phases/06-security/B-offensive-security.md",
+      "phase": "P06",
+      "phase_dir": "workflow/phases/06-security",
+      "role": "security-engineer",
+      "roles": [
+        "security-engineer",
+        "penetration-tester",
+        "ai-ml-engineer",
+        "devops-engineer",
+        "technical-reviewer"
+      ],
+      "skills": [
+        11,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        26
+      ],
+      "depends_on": [
+        "P06-T04",
+        "P02-T09"
+      ],
+      "gate_required": [
+        "G3"
+      ],
+      "feeds_gates": [],
+      "human_approval": "Security Authority per finding class"
     },
     {
       "id": "P07-T01",
@@ -3847,6 +3898,45 @@
       "outputs": "Ops docs",
       "validation": "A new agent or human can execute a runbook without extra help (verified by a dry run).",
       "card": "workflow/phases/10-operations/tasks/P10-T09.md",
+      "source": "workflow/phases/10-operations/README.md",
+      "phase": "P10",
+      "phase_dir": "workflow/phases/10-operations",
+      "role": "devops-engineer",
+      "roles": [
+        "devops-engineer",
+        "security-engineer",
+        "backend-developer",
+        "database-engineer",
+        "ai-ml-engineer",
+        "orchestrator"
+      ],
+      "skills": [
+        10,
+        11,
+        12,
+        13,
+        17,
+        18,
+        20,
+        22,
+        23,
+        24
+      ],
+      "depends_on": [
+        "P09-T08"
+      ],
+      "gate_required": [
+        "G10"
+      ],
+      "feeds_gates": [],
+      "human_approval": ""
+    },
+    {
+      "id": "P10-T10",
+      "name": "Model and AI component retirement",
+      "outputs": "Retirement record, archived artifacts, consumer-migration evidence",
+      "validation": "No live consumer references the retired component; registry updated; artifacts archived per the retention policy.",
+      "card": "workflow/phases/10-operations/tasks/P10-T10.md",
       "source": "workflow/phases/10-operations/README.md",
       "phase": "P10",
       "phase_dir": "workflow/phases/10-operations",

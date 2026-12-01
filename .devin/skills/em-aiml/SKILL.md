@@ -1,6 +1,6 @@
 ---
 name: em-aiml
-description: AI/ML engineering under the Engineering Manual — model lifecycle, LLM application design, evaluation suites, model documentation, and AI risk management. Use for any feature involving trained models, LLM calls, RAG, or agentic tooling.
+description: AI/ML engineering under the Engineering Manual — model lifecycle, LLM application design, evaluation suites, model documentation, and AI risk management. Use for any feature involving trained models, LLM calls, RAG, or agentic tooling. For adversarial/LLM security testing use em-security; for model/dependency provenance and supply chain use em-supply-chain.
 argument-hint: "<task-id or feature description>"
 allowed-tools:
   - read

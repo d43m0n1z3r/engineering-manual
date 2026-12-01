@@ -35,7 +35,7 @@ What each flag does:
 |---|---|
 | `--with-skills` | Copies all `em-*` skills plus approved contrib skills into the chosen harness skill dirs, with `{MANUAL}`/`{LEDGER}` paths substituted and per-harness frontmatter translated |
 | `--harnesses` | `agents` (`.agents/skills/`, Agent Skills spec), `claude` (`.claude/skills/`), `devin` (`.devin/skills/`), or `all` |
-| `--profile` | `minimal` = `em-*` only; `standard`/`full` = also install approved Tier-1 contrib skills (currently identical — both install all `status: approved` entries) |
+| `--profile` | `minimal` = `em-*` only; `standard` = `em-*` + contrib skills approved for standard; `full` = `em-*` + all approved contrib skills (including full-only entries like `trl-training`) |
 | `--with-graphify` | Installs graphify git hooks for knowledge-graph refresh (needs the `graphify` CLI; run `graphify <project>` once for the initial build). Omit for small repos — the graph is opt-in |
 | *(default)* | The managed `AGENTS.md` block + Copilot/Gemini pointer files — every agent that reads `AGENTS.md` gets the governance rules and the skill routing list |
 
@@ -122,6 +122,11 @@ SHAs, licenses, and per-skill `VETTING.md` records. Current set:
 | `differential-review` | Deep diff review: blast radius, git history, test-coverage gaps | Trail of Bits |
 | `cvss-scoring` | CVSS vector calculation and scoring | Trail of Bits |
 | `webapp-testing` | Playwright-driven web app testing | Anthropic |
+| `trl-training` | TRL post-training for LLMs (SFT/DPO/GRPO/KTO) — `full` profile only | Hugging Face |
+
+`huggingface-trackio` (experiment tracking) is vendored but held at
+`status: proposed` pending Security Engineer review — its HF Space sync is
+a network-egress surface. See its `VETTING.md`.
 
 Install only via `--profile standard|full`; `minimal` installs `em-*` alone.
 See `contrib/skills/registry.json`, `UPDATING.md`, and

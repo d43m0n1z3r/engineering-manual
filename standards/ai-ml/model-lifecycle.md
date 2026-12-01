@@ -76,3 +76,7 @@ AI/ML-specific risks are recorded in `RISKS.md` with the standard fields plus:
 - **Fallback** — the safe failure state (refusal, human handoff, degraded
   mode). Every LLM/agent feature MUST define its safe failure state at
   design time.
+
+Use `templates/ai-risk-register.md` for the AI-specific field layout; risks
+that map to known vulnerabilities stay in the Vulnerability Register
+instead.

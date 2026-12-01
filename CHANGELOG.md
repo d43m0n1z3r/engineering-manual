@@ -11,6 +11,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-01
+
+### Added
+
+- **AI/ML evidence templates**: `templates/eval-report.md` (failure
+  taxonomy, evaluator inventory, judge-validation record, slice metrics,
+  baseline comparison — the eval evidence Part 21 requires at gates) and
+  `templates/ai-risk-register.md` (AI-specific risk fields per §21.4);
+  `templates/gate-dossier.md` gains an AI/ML evidence line and
+  `templates/incident.md` an AI/ML addendum (model version, eval state,
+  drift metrics, data egress, safe-failure behavior).
+- **AI red-team and retirement tasks**: P06-T14 adversarial AI/ML testing
+  (prompt injection, jailbreaks, data extraction, tool abuse — RoE-gated,
+  per-finding-class human approval, OWASP LLM/ATLAS mapped) and P10-T10
+  model and AI component retirement (consumer migration, artifact
+  archival, registry update, retention confirmation). Task total is now
+  111; AI/ML Engineer joins the P06 role set.
+- **Contrib AI skills**: `trl-training` (Hugging Face, Apache-2.0, approved,
+  `full` profile) and `huggingface-trackio` (vendored at `proposed` —
+  HF Space metrics sync is a network-egress surface pending Security
+  Engineer review). Registry now demonstrates the High-tier hold path.
+- **AI/ML archetype**: `tools/archetypes.md` gains an AI/ML product row
+  (versioned artifacts, validated judges, Model Card + risk register;
+  avoids floating model versions and unvalidated judges).
+
+### Changed
+
+- `em-aiml`, `em-security`, and `em-supply-chain` SKILL.md descriptions now
+  state their boundaries for routing; the AI/ML Engineer runtime persona
+  boots into `standards/ai-ml/` and `checklists/ml-engineering.md`, and
+  its phase range updates to 02, 04–11.
+- `checklists/ml-engineering.md` ↔ `llm-security.md` boundary clarified:
+  engineering evidence vs. security verdict, no double-counting.
+- `USAGE.md` profile semantics corrected now that contrib profiles differ
+  (`trl-training` is `full`-only).
+
 ## [2.5.0] - 2026-12-01
 
 ### Added

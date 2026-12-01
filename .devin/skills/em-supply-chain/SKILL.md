@@ -1,6 +1,6 @@
 ---
 name: em-supply-chain
-description: Dependency, build, and artifact supply-chain security — dependency vetting, lockfile integrity, SBOM, signing/provenance, CI hardening, and agent-tooling vetting per P08-T07
+description: Dependency, build, and artifact supply-chain security — dependency vetting, lockfile integrity, SBOM, signing/provenance, CI hardening, and agent-tooling vetting per P08-T07. Model artifacts and model hubs follow the same vetting rules; for evals/lifecycle use em-aiml.
 argument-hint: "<scope: new dependency, release pipeline, or full audit>"
 allowed-tools:
   - read

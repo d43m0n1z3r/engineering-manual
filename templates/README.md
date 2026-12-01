@@ -21,6 +21,8 @@ Use the table in §8.8, stored at `HANDOFFS/{task_id}.md`.
 | Pull request | Templated: §17.9 |
 | ADR | Templated: §12.3 |
 | Model Card / Dataset Datasheet | Templated: `templates/model-card.md` (AI/ML projects) |
+| AI Evaluation Report | Templated: `templates/eval-report.md` (AI/ML projects; §21.5–§21.7) |
+| AI risk register entry | Templated: `templates/ai-risk-register.md` (supplements `RISKS.md`; §21.4) |
 | Requirements Specification and RTM seed | Free-form; RTM index in ledger `RTM.md` |
 | Architecture Specification, threat model, API contracts | Free-form; keep the threat model restricted when sensitive |
 | Test Plan/Report and Defect Register | Free-form; defect index in ledger `DEFECTS.md` |

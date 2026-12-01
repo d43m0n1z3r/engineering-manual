@@ -4,7 +4,9 @@ Use when a feature uses an LLM, embedding/RAG pipeline, agent, or any
 model endpoint — including agent skills, MCP servers, and tool use.
 Record Result as Pass / Fail / N-A (N-A needs justification) and cite
 evidence per `checklists/README.md`. Items map to the OWASP Top 10 for
-LLM Applications (2025) and this manual's agent threat model.
+LLM Applications (2025) and this manual's agent threat model. For eval
+quality, model lifecycle, and documentation evidence use
+`checklists/ml-engineering.md` — this checklist owns the security verdict.
 
 ## Prompt injection and input handling
 

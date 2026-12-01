@@ -13,7 +13,7 @@ Model Card, eval suite and reports, AI risk entries
 
 ## Phases
 
-02, 05, 07, 08
+02, 04–11
 
 ## Approval authority
 

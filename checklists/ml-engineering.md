@@ -54,3 +54,7 @@ Pass / Fail / N-A (N-A needs justification) and cite evidence per
 Fail items become defects, vulnerabilities, or risks — never buried in
 checklist comments. For LLM/agentic security findings, `llm-security.md`
 remains the authoritative checklist; this one covers engineering quality.
+Items that touch a security control (egress classification, version
+pinning, drift runbook, agentic authorization, injection defenses) record
+the *engineering evidence* here — the security *verdict* is recorded once,
+in `llm-security.md`. Do not double-count a finding in both.
