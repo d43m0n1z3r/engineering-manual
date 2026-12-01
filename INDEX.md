@@ -53,6 +53,7 @@ The [task index](TASKS.md) lists generated task cards.
 | Project tooling (ledger, tasks, gates, init) | [init_project.py](scripts/init_project.py), [new_task.py](scripts/new_task.py), [check_ledger.py](scripts/check_ledger.py), [check_gate.py](scripts/check_gate.py), [ledger README](ledger-template/README.md) |
 | Agent skills / runtime packaging | [.devin/skills](.devin/skills/), [agents/runtime/](agents/runtime/README.md), [QUICKSTART.md](QUICKSTART.md) |
 | Using EM end-to-end (lifecycle, skills, profiles) | [USAGE.md](USAGE.md) |
+| Copy-paste setup prompts (greenfield / mid / near-done) | [PROMPTS.md](PROMPTS.md) |
 | Adopting EM into an existing project | [USAGE.md — brownfield](USAGE.md#adopting-mid-project-brownfield), [X-KICKOFF-T05](workflow/kickoff/tasks/X-KICKOFF-T05.md), [adoption-baseline checklist](checklists/adoption-baseline.md), [BASELINE.md template](ledger-template/BASELINE.md) |
 | Process evals | [evals/README.md](evals/README.md), [run_evals.py](scripts/run_evals.py) |
 | Enforcement hooks | [tool_guard.py](scripts/hooks/tool_guard.py), [tooling governance](agents/tooling-governance.md#enforcement-hooks) |

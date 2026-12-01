@@ -207,6 +207,9 @@ human authority approves a time-boxed waiver; agents never self-approve.
 RoE rules are unchanged: no offensive testing of the existing system until
 X-KICKOFF-T04 + a signed RoE.
 
+For copy-paste agent prompts per scenario (greenfield, mid-project,
+near-done), see [PROMPTS.md](PROMPTS.md).
+
 ## Cheat sheet
 
 ```bash

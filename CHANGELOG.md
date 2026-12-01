@@ -11,6 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-01
+
+### Added
+
+- **PROMPTS.md** — copy-paste prompt cookbook for agents: greenfield
+  setup, brownfield adoption (`--adopt` + X-KICKOFF-T05), near-done
+  governance retrofits, day-to-day task flow, and mid-project skill
+  refresh. Indexed in INDEX.md and linked from USAGE.md.
+
 ## [2.1.0] - 2026-12-01
 
 ### Added

@@ -4,7 +4,7 @@
 > engineers that design, build, secure, test, deploy, and operate software.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)](manifest.json)
+[![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)](manifest.json)
 [![Phases](https://img.shields.io/badge/SDLC%20phases-11-orange.svg)](workflow/phases/)
 [![Tasks](https://img.shields.io/badge/task%20cards-109-orange.svg)](TASKS.md)
 [![Roles](https://img.shields.io/badge/agent%20roles-12-purple.svg)](agents/roles/)
