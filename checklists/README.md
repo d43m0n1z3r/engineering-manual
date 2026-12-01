@@ -48,6 +48,7 @@ Every checklist uses the same recordable format:
 | [release-readiness.md](release-readiness.md) | Release candidate readiness | QA / DevOps / Release Authority |
 | [operations.md](operations.md) | Operational readiness and runbooks | DevOps / Operations |
 | [agent-self-check.md](agent-self-check.md) | Agent task self-check before review | Task executor |
+| [adoption-baseline.md](adoption-baseline.md) | Brownfield adoption baseline (X-KICKOFF-T05): inventory, inherited risks, evidence gaps | Engineering Authority / Security Engineer |
 | [definition-of-done.md](definition-of-done.md) | Task/gate completion | Reviewer / Orchestrator |
 | [agent-ecosystem.md](agent-ecosystem.md) | Agent skills, MCP servers, plugins, hooks, and tool egress | Security Engineer / Engineering Authority |
 | [gate-dossier.md](gate-dossier.md) | Gate evidence package completeness | Gate approval authority |

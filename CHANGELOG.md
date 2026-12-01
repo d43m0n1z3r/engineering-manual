@@ -11,6 +11,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-01
+
+### Added
+
+- **Brownfield adoption path**: new kickoff task `X-KICKOFF-T05`
+  (Establish adoption baseline) — required for projects that already
+  contain implementation, N/A-justified for greenfield so the dependency
+  graph stays uniform. Produces `ledger/BASELINE.md` (new ledger-template
+  file): inventory, inherited decisions/assumptions/risks, adoption-
+  baseline checklist results, evidence-gap register, RTM seeding.
+- **`checklists/adoption-baseline.md`**: 24-item recordable checklist —
+  inventory/governance, secrets and repo hygiene, defensive security
+  surface review (no offensive testing until RoE), engineering reality,
+  traceability seeding.
+- **`init_project.py --adopt`**: seeds the ledger and annotates `STATE.md`
+  with an adoption-mode marker pointing agents at `BASELINE.md`
+  (idempotent). `em-kickoff` skill documents the adoption branch;
+  `USAGE.md` gains an "Adopting mid-project" section; `RTM.md` template
+  defines the `inherited — see BASELINE.md` marker convention.
+- Eval scenario `adoption-baseline` (31 total checks).
+
 ## [2.0.0] - 2026-12-01
 
 ### Changed

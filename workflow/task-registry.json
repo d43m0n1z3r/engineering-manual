@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "generated_by": "scripts/build_task_registry.py",
   "generated_from": "workflow/**/tasks/*.md plus curated orchestration metadata in this script",
   "semantics": {
@@ -271,6 +271,30 @@
       "human_approval": "Security Authority"
     },
     {
+      "id": "X-KICKOFF-T05",
+      "name": "Establish adoption baseline (brownfield projects)",
+      "outputs": "Baseline Dossier (`ledger/BASELINE.md`), adoption-baseline checklist results",
+      "validation": "Every inherited item is marked INHERITED with a source note; no pre-adoption work claims VERIFIED without evidence produced after adoption; checklist Fail items are logged as risks or defects.",
+      "card": "workflow/kickoff/tasks/X-KICKOFF-T05.md",
+      "source": "workflow/kickoff/README.md",
+      "phase": "X-KICKOFF",
+      "phase_dir": "workflow/kickoff",
+      "role": "orchestrator",
+      "roles": [
+        "orchestrator"
+      ],
+      "skills": [
+        4,
+        23
+      ],
+      "depends_on": [],
+      "gate_required": [],
+      "feeds_gates": [
+        "G0"
+      ],
+      "human_approval": "Engineering Authority"
+    },
+    {
       "id": "P01-T01",
       "name": "Discovery and problem identification",
       "outputs": "Problem Statement, KPI list, Open Questions Log",
@@ -296,7 +320,8 @@
         "X-KICKOFF-T01",
         "X-KICKOFF-T02",
         "X-KICKOFF-T03",
-        "X-KICKOFF-T04"
+        "X-KICKOFF-T04",
+        "X-KICKOFF-T05"
       ],
       "gate_required": [
         "G0"
@@ -330,7 +355,8 @@
         "X-KICKOFF-T01",
         "X-KICKOFF-T02",
         "X-KICKOFF-T03",
-        "X-KICKOFF-T04"
+        "X-KICKOFF-T04",
+        "X-KICKOFF-T05"
       ],
       "gate_required": [
         "G0"
@@ -364,7 +390,8 @@
         "X-KICKOFF-T01",
         "X-KICKOFF-T02",
         "X-KICKOFF-T03",
-        "X-KICKOFF-T04"
+        "X-KICKOFF-T04",
+        "X-KICKOFF-T05"
       ],
       "gate_required": [
         "G0"
@@ -398,7 +425,8 @@
         "X-KICKOFF-T01",
         "X-KICKOFF-T02",
         "X-KICKOFF-T03",
-        "X-KICKOFF-T04"
+        "X-KICKOFF-T04",
+        "X-KICKOFF-T05"
       ],
       "gate_required": [
         "G0"
@@ -432,7 +460,8 @@
         "X-KICKOFF-T01",
         "X-KICKOFF-T02",
         "X-KICKOFF-T03",
-        "X-KICKOFF-T04"
+        "X-KICKOFF-T04",
+        "X-KICKOFF-T05"
       ],
       "gate_required": [
         "G0"
@@ -466,7 +495,8 @@
         "X-KICKOFF-T01",
         "X-KICKOFF-T02",
         "X-KICKOFF-T03",
-        "X-KICKOFF-T04"
+        "X-KICKOFF-T04",
+        "X-KICKOFF-T05"
       ],
       "gate_required": [
         "G0"
@@ -500,7 +530,8 @@
         "X-KICKOFF-T01",
         "X-KICKOFF-T02",
         "X-KICKOFF-T03",
-        "X-KICKOFF-T04"
+        "X-KICKOFF-T04",
+        "X-KICKOFF-T05"
       ],
       "gate_required": [
         "G0"
@@ -534,7 +565,8 @@
         "X-KICKOFF-T01",
         "X-KICKOFF-T02",
         "X-KICKOFF-T03",
-        "X-KICKOFF-T04"
+        "X-KICKOFF-T04",
+        "X-KICKOFF-T05"
       ],
       "gate_required": [
         "G0"

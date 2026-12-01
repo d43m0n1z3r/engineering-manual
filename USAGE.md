@@ -169,6 +169,44 @@ commits; run `graphify <project>` once for the initial build. Agents query the
 graph before editing and refresh after changes (AGENTS.md rule 11). Skip it for
 small repos — a stale graph is worse than none.
 
+## Adopting mid-project (brownfield)
+
+EM is designed to be adopted into existing projects — the kickoff pre-phase
+has a dedicated task for it. The rule: **baseline honestly, govern forward,
+never fabricate evidence.**
+
+```bash
+python3 scripts/init_project.py /path/to/existing-project \
+    --with-skills --adopt          # seeds ledger + marks STATE.md for T05
+```
+
+Then `em-kickoff` runs all five kickoff tasks; **X-KICKOFF-T05** is the
+adoption baseline:
+
+1. **Inventory** the existing system — repo, environments, deployment state,
+   team, tooling — into `ledger/BASELINE.md`.
+2. **Record inherited items** — past decisions → `DECISIONS/` marked
+   `inherited`, assumptions → `ASSUMPTIONS.md`, risks → `RISKS.md`.
+3. **Run `checklists/adoption-baseline.md`** against the live system —
+   secrets scan, authZ surface map, data classification, dependency/vuln
+   scan, test-coverage reality, rollback reality. This produces *real*
+   evidence about what exists today.
+4. **Seed `RTM.md`** with existing functionality marked
+   `inherited — see baseline dossier`.
+5. **Log evidence gaps** — work done before adoption can't be backfilled;
+   each gap gets a forward disposition (risk, defect, re-verification task,
+   or approved waiver).
+
+Greenfield projects still execute T05 — they record an N/A justification in
+`BASELINE.md` and move on, so the dependency graph stays uniform.
+
+**Near-done projects:** skip ahead — run the code-review, supply-chain, and
+release-readiness checklists against existing artifacts to produce real
+evidence for the relevant gates. Earlier gates stay NOT_STARTED unless a
+human authority approves a time-boxed waiver; agents never self-approve.
+RoE rules are unchanged: no offensive testing of the existing system until
+X-KICKOFF-T04 + a signed RoE.
+
 ## Cheat sheet
 
 ```bash

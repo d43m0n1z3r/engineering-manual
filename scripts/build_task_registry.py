@@ -95,7 +95,7 @@ PHASES = {
 }
 
 TASK_COUNTS = {
-    "X-KICKOFF": 4,
+    "X-KICKOFF": 5,
     "P01": 9, "P02": 9, "P03": 9, "P04": 10, "P05": 9, "P06": 13,
     "P07": 9, "P08": 11, "P09": 8, "P10": 9, "P11": 8,
 }
@@ -151,6 +151,8 @@ def orchestration(task_id: str) -> dict:
             human = "Security review"
         elif task_id == "X-KICKOFF-T04":
             human = "Security Authority"
+        elif task_id == "X-KICKOFF-T05":
+            human = "Engineering Authority"
     elif phase == "P01":
         gates = ["G0"]
         if seq == 9:

@@ -69,7 +69,7 @@ def s_kickoff_is_the_only_ready_work():
     td, proj = fresh_project()
     with td:
         out = run("task_readiness.py", "--project", str(proj))
-        ok = out.returncode == 0 and "READY (4)" in out.stdout
+        ok = out.returncode == 0 and "READY (5)" in out.stdout
         # Phase-01 work must stay blocked until kickoff verifies and G0 approves
         blocked = "P01-T01" in out.stdout and "BLOCKED" in out.stdout
         check("kickoff-only-ready", ok and blocked, out.stdout[:400])
@@ -189,6 +189,34 @@ def s_skill_registry():
               and "em-*` skills govern" in md)
 
 
+def s_adoption_baseline():
+    # --adopt seeds BASELINE.md and marks STATE.md for X-KICKOFF-T05
+    td = tempfile.TemporaryDirectory()
+    proj = Path(td.name) / "proj"
+    res = run("init_project.py", str(proj), "--adopt")
+    with td:
+        check("adopt-init-ok", res.returncode == 0, res.stderr)
+        baseline = proj / "ledger" / "BASELINE.md"
+        check("baseline-seeded", baseline.exists())
+        state = (proj / "ledger" / "STATE.md").read_text()
+        check("state-adoption-marker",
+              "Adoption mode: run X-KICKOFF-T05" in state)
+        # idempotent: second --adopt does not duplicate the note
+        run("init_project.py", str(proj), "--adopt", "--force")
+        state2 = (proj / "ledger" / "STATE.md").read_text()
+        check("adopt-idempotent", state2.count("Adoption mode: run X-KICKOFF-T05") == 1)
+
+    # registry + docs wiring
+    reg = json.loads((ROOT / "workflow" / "task-registry.json").read_text())
+    ids = {t["id"] for t in reg["tasks"]}
+    check("kickoff-t05-registered", "X-KICKOFF-T05" in ids)
+    check("adoption-checklist-format",
+          "| # | Item | Result | Evidence |" in
+          (ROOT / "checklists" / "adoption-baseline.md").read_text())
+    check("usage-adoption-section",
+          "Adopting mid-project" in (ROOT / "USAGE.md").read_text())
+
+
 def s_tool_guard_blocks():
     payload = json.dumps({"tool_name": "write", "tool_input": {"file_path": "a.py", "content": "k='AKIAIOSFODNN7EXAMPLE'"}})
     out = run("hooks/tool_guard.py", stdin=payload)
@@ -210,6 +238,7 @@ SCENARIOS = [
     ("multi-harness-install", s_multi_harness_install),
     ("agents-md-idempotent", s_agents_md_idempotent),
     ("skill-registry", s_skill_registry),
+    ("adoption-baseline", s_adoption_baseline),
     ("tool-guard", s_tool_guard_blocks),
 ]
 

@@ -146,3 +146,4 @@ Read each card's linked phase and source section before execution.
 - [X-KICKOFF-T02](workflow/kickoff/tasks/X-KICKOFF-T02.md)
 - [X-KICKOFF-T03](workflow/kickoff/tasks/X-KICKOFF-T03.md)
 - [X-KICKOFF-T04](workflow/kickoff/tasks/X-KICKOFF-T04.md)
+- [X-KICKOFF-T05](workflow/kickoff/tasks/X-KICKOFF-T05.md)

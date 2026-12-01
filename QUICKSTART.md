@@ -56,8 +56,9 @@ python3 scripts/check_ledger.py /path/to/your-project
 python3 scripts/task_readiness.py --project /path/to/your-project
 ```
 
-You should see four READY kickoff tasks (X-KICKOFF-T01..T04) and everything
-else BLOCKED.
+You should see five READY kickoff tasks (X-KICKOFF-T01..T05) and everything
+else BLOCKED. Adopting into an existing project? Add `--adopt` and see
+[USAGE.md — brownfield](USAGE.md#adopting-mid-project-brownfield).
 
 ## 3. Start work
 

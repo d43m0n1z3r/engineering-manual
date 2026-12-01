@@ -86,6 +86,24 @@ def copy_template(target_ledger: Path, force: bool) -> None:
         (target_ledger / extra).mkdir(exist_ok=True)
 
 
+def mark_adoption(ledger: Path) -> None:
+    """Annotate STATE.md for brownfield adoption (X-KICKOFF-T05)."""
+    state = ledger / "STATE.md"
+    baseline = ledger / "BASELINE.md"
+    marker = "Adoption mode: run X-KICKOFF-T05"
+    text = state.read_text(encoding="utf-8")
+    if marker not in text:
+        note = (f"- {marker} and complete `{baseline.name}` before other "
+                "kickoff work; inherited items stay INHERITED until "
+                "producible-now evidence exists.\n")
+        if "## Notes" in text:
+            text = text.replace("## Notes\n", "## Notes\n\n" + note, 1)
+        else:
+            text = text.rstrip() + "\n\n## Notes\n\n" + note
+        state.write_text(text, encoding="utf-8")
+    print(f"adoption mode: {state} points at {baseline}")
+
+
 def update_gitignore(project: Path, ledger_name: str) -> None:
     gi = project / ".gitignore"
     existing = gi.read_text(encoding="utf-8") if gi.exists() else ""
@@ -300,6 +318,9 @@ def main() -> int:
                     help="install the managed AGENTS.md block plus Copilot/Gemini "
                          "pointer files (default: on when skills are installed; "
                          "use --no-agent-instructions to disable)")
+    ap.add_argument("--adopt", action="store_true",
+                    help="brownfield adoption: mark STATE.md for X-KICKOFF-T05 "
+                         "and point agents at ledger/BASELINE.md")
     ap.add_argument("--force", action="store_true", help="overwrite an existing ledger")
     args = ap.parse_args()
 
@@ -313,6 +334,9 @@ def main() -> int:
     copy_template(ledger, args.force)
     update_gitignore(project, args.ledger)
     print(f"ledger initialized at {ledger}")
+
+    if args.adopt:
+        mark_adoption(ledger)
 
     # Resolve harness selection.
     harnesses: set[str] = set()
