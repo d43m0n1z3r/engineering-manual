@@ -5,6 +5,7 @@ Levels refer to the Part 5 proficiency scale. Entries name the skill category
 
 | Role | Mandatory minimum profile |
 |---|---|
+| Orchestrator | Cat 4 software engineering principles L4; Cat 23 technical communication L3 |
 | Project Analyst | Cat 4 Requirements engineering and traceability L4; Cat 23 Technical writing L4; Cat 9 risk analysis L3; Cat 14 security awareness L2 |
 | Software Architect | Cat 9 System design and architecture L5; Cat 8 API design L4; Cat 7 database engineering L3; Cat 12 cloud and IaC L3; Cat 14 security architecture L3; Cat 14 threat modeling L4; Cat 23 decision records and design communication L5 |
 | UI/UX Engineer | Cat 5 UX design and research L4; Cat 5 accessibility engineering L4; Cat 5 frontend engineering L3; Cat 14 security awareness L2 |

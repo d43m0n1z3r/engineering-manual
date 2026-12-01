@@ -1,5 +1,5 @@
 {
-  "version": "2.4.0",
+  "version": "2.4.1",
   "generated_by": "scripts/build_task_registry.py",
   "generated_from": "workflow/**/tasks/*.md plus curated orchestration metadata in this script",
   "semantics": {
@@ -641,6 +641,7 @@
         "security-engineer",
         "database-engineer",
         "devops-engineer",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -649,7 +650,9 @@
         9,
         12,
         14,
-        19
+        19,
+        24,
+        25
       ],
       "depends_on": [
         "P01-T09"
@@ -675,6 +678,7 @@
         "security-engineer",
         "database-engineer",
         "devops-engineer",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -683,7 +687,9 @@
         9,
         12,
         14,
-        19
+        19,
+        24,
+        25
       ],
       "depends_on": [
         "P01-T09"
@@ -709,6 +715,7 @@
         "security-engineer",
         "database-engineer",
         "devops-engineer",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -717,7 +724,9 @@
         9,
         12,
         14,
-        19
+        19,
+        24,
+        25
       ],
       "depends_on": [
         "P01-T09"
@@ -743,6 +752,7 @@
         "security-engineer",
         "database-engineer",
         "devops-engineer",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -751,7 +761,9 @@
         9,
         12,
         14,
-        19
+        19,
+        24,
+        25
       ],
       "depends_on": [
         "P01-T09"
@@ -777,6 +789,7 @@
         "security-engineer",
         "database-engineer",
         "devops-engineer",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -785,7 +798,9 @@
         9,
         12,
         14,
-        19
+        19,
+        24,
+        25
       ],
       "depends_on": [
         "P01-T09"
@@ -811,6 +826,7 @@
         "security-engineer",
         "database-engineer",
         "devops-engineer",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -819,7 +835,9 @@
         9,
         12,
         14,
-        19
+        19,
+        24,
+        25
       ],
       "depends_on": [
         "P01-T09"
@@ -845,6 +863,7 @@
         "security-engineer",
         "database-engineer",
         "devops-engineer",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -853,7 +872,9 @@
         9,
         12,
         14,
-        19
+        19,
+        24,
+        25
       ],
       "depends_on": [
         "P01-T09",
@@ -881,6 +902,7 @@
         "security-engineer",
         "database-engineer",
         "devops-engineer",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -889,7 +911,9 @@
         9,
         12,
         14,
-        19
+        19,
+        24,
+        25
       ],
       "depends_on": [
         "P01-T09"
@@ -915,6 +939,7 @@
         "security-engineer",
         "database-engineer",
         "devops-engineer",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -923,7 +948,9 @@
         9,
         12,
         14,
-        19
+        19,
+        24,
+        25
       ],
       "depends_on": [
         "P02-T01",
@@ -1283,6 +1310,7 @@
         "backend-developer",
         "security-engineer",
         "database-engineer",
+        "ai-ml-engineer",
         "qa-engineer",
         "technical-reviewer"
       ],
@@ -1294,7 +1322,9 @@
         8,
         14,
         19,
-        22
+        22,
+        25,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -1321,6 +1351,7 @@
         "backend-developer",
         "security-engineer",
         "database-engineer",
+        "ai-ml-engineer",
         "qa-engineer",
         "technical-reviewer"
       ],
@@ -1332,7 +1363,9 @@
         8,
         14,
         19,
-        22
+        22,
+        25,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -1359,6 +1392,7 @@
         "backend-developer",
         "security-engineer",
         "database-engineer",
+        "ai-ml-engineer",
         "qa-engineer",
         "technical-reviewer"
       ],
@@ -1370,7 +1404,9 @@
         8,
         14,
         19,
-        22
+        22,
+        25,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -1397,6 +1433,7 @@
         "backend-developer",
         "security-engineer",
         "database-engineer",
+        "ai-ml-engineer",
         "qa-engineer",
         "technical-reviewer"
       ],
@@ -1408,7 +1445,9 @@
         8,
         14,
         19,
-        22
+        22,
+        25,
+        26
       ],
       "depends_on": [
         "P04-T02",
@@ -1436,6 +1475,7 @@
         "backend-developer",
         "security-engineer",
         "database-engineer",
+        "ai-ml-engineer",
         "qa-engineer",
         "technical-reviewer"
       ],
@@ -1447,7 +1487,9 @@
         8,
         14,
         19,
-        22
+        22,
+        25,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -1474,6 +1516,7 @@
         "backend-developer",
         "security-engineer",
         "database-engineer",
+        "ai-ml-engineer",
         "qa-engineer",
         "technical-reviewer"
       ],
@@ -1485,7 +1528,9 @@
         8,
         14,
         19,
-        22
+        22,
+        25,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -1512,6 +1557,7 @@
         "backend-developer",
         "security-engineer",
         "database-engineer",
+        "ai-ml-engineer",
         "qa-engineer",
         "technical-reviewer"
       ],
@@ -1523,7 +1569,9 @@
         8,
         14,
         19,
-        22
+        22,
+        25,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -1550,6 +1598,7 @@
         "backend-developer",
         "security-engineer",
         "database-engineer",
+        "ai-ml-engineer",
         "qa-engineer",
         "technical-reviewer"
       ],
@@ -1561,7 +1610,9 @@
         8,
         14,
         19,
-        22
+        22,
+        25,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -1588,6 +1639,7 @@
         "backend-developer",
         "security-engineer",
         "database-engineer",
+        "ai-ml-engineer",
         "qa-engineer",
         "technical-reviewer"
       ],
@@ -1599,7 +1651,9 @@
         8,
         14,
         19,
-        22
+        22,
+        25,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -1626,6 +1680,7 @@
         "backend-developer",
         "security-engineer",
         "database-engineer",
+        "ai-ml-engineer",
         "qa-engineer",
         "technical-reviewer"
       ],
@@ -1637,7 +1692,9 @@
         8,
         14,
         19,
-        22
+        22,
+        25,
+        26
       ],
       "depends_on": [
         "P04-T01",
@@ -1675,6 +1732,7 @@
         "database-engineer",
         "backend-developer",
         "security-engineer",
+        "ai-ml-engineer",
         "devops-engineer"
       ],
       "skills": [
@@ -1682,7 +1740,8 @@
         12,
         14,
         19,
-        22
+        22,
+        24
       ],
       "depends_on": [
         "P02-T09"
@@ -1709,6 +1768,7 @@
         "database-engineer",
         "backend-developer",
         "security-engineer",
+        "ai-ml-engineer",
         "devops-engineer"
       ],
       "skills": [
@@ -1716,7 +1776,8 @@
         12,
         14,
         19,
-        22
+        22,
+        24
       ],
       "depends_on": [
         "P02-T09"
@@ -1743,6 +1804,7 @@
         "database-engineer",
         "backend-developer",
         "security-engineer",
+        "ai-ml-engineer",
         "devops-engineer"
       ],
       "skills": [
@@ -1750,7 +1812,8 @@
         12,
         14,
         19,
-        22
+        22,
+        24
       ],
       "depends_on": [
         "P02-T09",
@@ -1778,6 +1841,7 @@
         "database-engineer",
         "backend-developer",
         "security-engineer",
+        "ai-ml-engineer",
         "devops-engineer"
       ],
       "skills": [
@@ -1785,7 +1849,8 @@
         12,
         14,
         19,
-        22
+        22,
+        24
       ],
       "depends_on": [
         "P02-T09",
@@ -1813,6 +1878,7 @@
         "database-engineer",
         "backend-developer",
         "security-engineer",
+        "ai-ml-engineer",
         "devops-engineer"
       ],
       "skills": [
@@ -1820,7 +1886,8 @@
         12,
         14,
         19,
-        22
+        22,
+        24
       ],
       "depends_on": [
         "P02-T09",
@@ -1848,6 +1915,7 @@
         "database-engineer",
         "backend-developer",
         "security-engineer",
+        "ai-ml-engineer",
         "devops-engineer"
       ],
       "skills": [
@@ -1855,7 +1923,8 @@
         12,
         14,
         19,
-        22
+        22,
+        24
       ],
       "depends_on": [
         "P02-T09",
@@ -1883,6 +1952,7 @@
         "database-engineer",
         "backend-developer",
         "security-engineer",
+        "ai-ml-engineer",
         "devops-engineer"
       ],
       "skills": [
@@ -1890,7 +1960,8 @@
         12,
         14,
         19,
-        22
+        22,
+        24
       ],
       "depends_on": [
         "P02-T09",
@@ -1918,6 +1989,7 @@
         "database-engineer",
         "backend-developer",
         "security-engineer",
+        "ai-ml-engineer",
         "devops-engineer"
       ],
       "skills": [
@@ -1925,7 +1997,8 @@
         12,
         14,
         19,
-        22
+        22,
+        24
       ],
       "depends_on": [
         "P02-T09",
@@ -1953,6 +2026,7 @@
         "database-engineer",
         "backend-developer",
         "security-engineer",
+        "ai-ml-engineer",
         "devops-engineer"
       ],
       "skills": [
@@ -1960,7 +2034,8 @@
         12,
         14,
         19,
-        22
+        22,
+        24
       ],
       "depends_on": [
         "P05-T01",
@@ -2006,7 +2081,8 @@
         17,
         18,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -2041,7 +2117,8 @@
         17,
         18,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -2076,7 +2153,8 @@
         17,
         18,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -2111,7 +2189,8 @@
         17,
         18,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P08-T05",
@@ -2147,7 +2226,8 @@
         17,
         18,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P06-T04"
@@ -2180,7 +2260,8 @@
         17,
         18,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P06-T05"
@@ -2213,7 +2294,8 @@
         17,
         18,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P06-T06"
@@ -2246,7 +2328,8 @@
         17,
         18,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P06-T07"
@@ -2279,7 +2362,8 @@
         17,
         18,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P06-T08"
@@ -2312,7 +2396,8 @@
         17,
         18,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P06-T09"
@@ -2347,7 +2432,8 @@
         17,
         18,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -2382,7 +2468,8 @@
         17,
         18,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -2417,7 +2504,8 @@
         17,
         18,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -2442,6 +2530,7 @@
       "role": "qa-engineer",
       "roles": [
         "qa-engineer",
+        "ai-ml-engineer",
         "frontend-developer",
         "backend-developer",
         "database-engineer",
@@ -2451,7 +2540,8 @@
       "skills": [
         4,
         21,
-        22
+        22,
+        25
       ],
       "depends_on": [
         "P03-T09",
@@ -2474,6 +2564,7 @@
       "role": "qa-engineer",
       "roles": [
         "qa-engineer",
+        "ai-ml-engineer",
         "frontend-developer",
         "backend-developer",
         "database-engineer",
@@ -2483,7 +2574,8 @@
       "skills": [
         4,
         21,
-        22
+        22,
+        25
       ],
       "depends_on": [
         "P03-T09",
@@ -2506,6 +2598,7 @@
       "role": "qa-engineer",
       "roles": [
         "qa-engineer",
+        "ai-ml-engineer",
         "frontend-developer",
         "backend-developer",
         "database-engineer",
@@ -2515,7 +2608,8 @@
       "skills": [
         4,
         21,
-        22
+        22,
+        25
       ],
       "depends_on": [
         "P03-T09",
@@ -2538,6 +2632,7 @@
       "role": "qa-engineer",
       "roles": [
         "qa-engineer",
+        "ai-ml-engineer",
         "frontend-developer",
         "backend-developer",
         "database-engineer",
@@ -2547,7 +2642,8 @@
       "skills": [
         4,
         21,
-        22
+        22,
+        25
       ],
       "depends_on": [
         "P03-T09",
@@ -2570,6 +2666,7 @@
       "role": "qa-engineer",
       "roles": [
         "qa-engineer",
+        "ai-ml-engineer",
         "frontend-developer",
         "backend-developer",
         "database-engineer",
@@ -2579,7 +2676,8 @@
       "skills": [
         4,
         21,
-        22
+        22,
+        25
       ],
       "depends_on": [
         "P03-T09",
@@ -2603,6 +2701,7 @@
       "role": "qa-engineer",
       "roles": [
         "qa-engineer",
+        "ai-ml-engineer",
         "frontend-developer",
         "backend-developer",
         "database-engineer",
@@ -2612,7 +2711,8 @@
       "skills": [
         4,
         21,
-        22
+        22,
+        25
       ],
       "depends_on": [
         "P03-T09",
@@ -2635,6 +2735,7 @@
       "role": "qa-engineer",
       "roles": [
         "qa-engineer",
+        "ai-ml-engineer",
         "frontend-developer",
         "backend-developer",
         "database-engineer",
@@ -2644,7 +2745,8 @@
       "skills": [
         4,
         21,
-        22
+        22,
+        25
       ],
       "depends_on": [
         "P03-T09",
@@ -2667,6 +2769,7 @@
       "role": "qa-engineer",
       "roles": [
         "qa-engineer",
+        "ai-ml-engineer",
         "frontend-developer",
         "backend-developer",
         "database-engineer",
@@ -2676,7 +2779,8 @@
       "skills": [
         4,
         21,
-        22
+        22,
+        25
       ],
       "depends_on": [
         "P03-T09",
@@ -2699,6 +2803,7 @@
       "role": "qa-engineer",
       "roles": [
         "qa-engineer",
+        "ai-ml-engineer",
         "frontend-developer",
         "backend-developer",
         "database-engineer",
@@ -2708,7 +2813,8 @@
       "skills": [
         4,
         21,
-        22
+        22,
+        25
       ],
       "depends_on": [
         "P03-T09",
@@ -2735,6 +2841,7 @@
         "devops-engineer",
         "security-engineer",
         "software-architect",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -2743,7 +2850,8 @@
         12,
         13,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -2770,6 +2878,7 @@
         "devops-engineer",
         "security-engineer",
         "software-architect",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -2778,7 +2887,8 @@
         12,
         13,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -2805,6 +2915,7 @@
         "devops-engineer",
         "security-engineer",
         "software-architect",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -2813,7 +2924,8 @@
         12,
         13,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -2840,6 +2952,7 @@
         "devops-engineer",
         "security-engineer",
         "software-architect",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -2848,7 +2961,8 @@
         12,
         13,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -2875,6 +2989,7 @@
         "devops-engineer",
         "security-engineer",
         "software-architect",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -2883,7 +2998,8 @@
         12,
         13,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -2910,6 +3026,7 @@
         "devops-engineer",
         "security-engineer",
         "software-architect",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -2918,7 +3035,8 @@
         12,
         13,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -2945,6 +3063,7 @@
         "devops-engineer",
         "security-engineer",
         "software-architect",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -2953,7 +3072,8 @@
         12,
         13,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -2980,6 +3100,7 @@
         "devops-engineer",
         "security-engineer",
         "software-architect",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -2988,7 +3109,8 @@
         12,
         13,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -3015,6 +3137,7 @@
         "devops-engineer",
         "security-engineer",
         "software-architect",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -3023,7 +3146,8 @@
         12,
         13,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -3050,6 +3174,7 @@
         "devops-engineer",
         "security-engineer",
         "software-architect",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -3058,7 +3183,8 @@
         12,
         13,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P02-T09"
@@ -3085,6 +3211,7 @@
         "devops-engineer",
         "security-engineer",
         "software-architect",
+        "ai-ml-engineer",
         "technical-reviewer"
       ],
       "skills": [
@@ -3093,7 +3220,8 @@
         12,
         13,
         19,
-        20
+        20,
+        26
       ],
       "depends_on": [
         "P08-T01",

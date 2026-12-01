@@ -18,6 +18,8 @@
 | Release notes and the Deployment Report | DevOps | Each release | `/docs/releases` | Release Authority |
 | README and the contributing guide | All | Onboarding-relevant changes | Root | Reviewer |
 | Agent Capability Register | Orchestrator | Agent changes | `/docs/agents` | Engineering Authority |
+| Model Card and Dataset Datasheet (AI/ML projects) | AI/ML Engineer | Each model/dataset version | `/docs/ml` | AI/ML Engineer peer, Security for data claims |
+| AI risk register entries | AI/ML Engineer, Security Engineer | Each AI risk identified or changed | `RISKS.md` + `/docs/security` | Security Authority |
 | Handoff packets and execution logs | Every agent | Each task | `/HANDOFFS`, `/LOG` | Orchestrator |
 
 ## 12.2 Documentation standards

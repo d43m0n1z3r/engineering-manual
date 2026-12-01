@@ -1,4 +1,4 @@
-# PART 16 — AI/ML ENGINEERING AND GOVERNANCE STANDARDS
+# PART 21 — AI/ML ENGINEERING AND GOVERNANCE STANDARDS
 
 These standards apply to any project that develops, fine-tunes, deploys, or
 integrates machine-learning models or LLM-powered features. They complement —
@@ -7,7 +7,7 @@ and `checklists/llm-security.md`. AI/ML work follows the same gates, evidence,
 and approval rules as all other work; these standards define what "done"
 means for model artifacts.
 
-## 16.1 Model lifecycle standard
+## 21.1 Model lifecycle standard
 
 Every model or LLM-powered component moves through the same lifecycle, and
 each transition produces evidence:
@@ -33,7 +33,7 @@ Rules:
 - **Deprecation is planned.** Every deployed model has a documented
   deprecation path before deployment approval.
 
-## 16.2 Model and dataset documentation
+## 21.2 Model and dataset documentation
 
 Every model artifact ships with a **Model Card** and every training dataset
 with a **Datasheet** (or equivalent structured record). Minimum contents:
@@ -48,7 +48,7 @@ with a **Datasheet** (or equivalent structured record). Minimum contents:
 These documents are gate evidence, filed under `EVIDENCE/` and linked from
 the RTM row for the requirement they satisfy.
 
-## 16.3 NIST AI RMF mapping
+## 21.3 NIST AI RMF mapping
 
 The NIST AI Risk Management Framework (AI RMF 1.0 + Generative AI Profile,
 NIST-AI-600-1) is adopted as a *mapping lens*, not a compliance claim. Its
@@ -65,7 +65,7 @@ Projects in regulated contexts (EU AI Act, ISO 42001) record the mapping in
 their architecture decision records; EM does not assert compliance — it
 produces the evidence a compliance assessment would need.
 
-## 16.4 AI risk register
+## 21.4 AI risk register
 
 AI/ML-specific risks are recorded in `RISKS.md` with the standard fields plus:
 

@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-12-01
+
+### Fixed
+
+- **Consistency audit fixes**: `build_task_registry.py` PHASES table now
+  carries `ai-ml-engineer` and Cat 24–26 in P02/P04/P05/P06/P07/P08 so
+  registry `roles`/`skills` match the phase README citations (the role
+  previously had zero task assignments); Orchestrator row added to
+  `role-minimums.md`; Model Card/Datasheet + AI risk register added to
+  the required-documents table; `templates/model-card.md` added;
+  AI/ML standards numbered PART 21 (PARTs 16–20 were already taken by
+  the source manual) with XREF.md §21.1–§21.7 mappings.
+
 ## [2.4.0] - 2026-12-01
 
 ### Added
@@ -31,7 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   Owns Model Card, eval suites/reports, AI risk register entries.
 - Counts updated: 26 skill categories, 13 roles (`check_manual.py`,
   README badge/text, plugin manifest).
-- **AI/ML standards** (new PART 16, `standards/ai-ml/`):
+- **AI/ML standards** (new PART 21, `standards/ai-ml/`):
   `model-lifecycle.md` — lifecycle evidence table, pipeline-before-model,
   versioned model artifacts, Model Card/Datasheet requirements, NIST AI
   RMF → EM gate mapping, AI risk register fields; `evaluation.md` —

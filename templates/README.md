@@ -20,6 +20,7 @@ Use the table in §8.8, stored at `HANDOFFS/{task_id}.md`.
 | Incident record | Templated: §17.8; index in ledger `INCIDENTS.md` |
 | Pull request | Templated: §17.9 |
 | ADR | Templated: §12.3 |
+| Model Card / Dataset Datasheet | Templated: `templates/model-card.md` (AI/ML projects) |
 | Requirements Specification and RTM seed | Free-form; RTM index in ledger `RTM.md` |
 | Architecture Specification, threat model, API contracts | Free-form; keep the threat model restricted when sensitive |
 | Test Plan/Report and Defect Register | Free-form; defect index in ledger `DEFECTS.md` |

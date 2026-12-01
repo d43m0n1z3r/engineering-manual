@@ -94,6 +94,13 @@ This index maps detected numbered sections in the original manual to generated f
 | §19.8 | [checklists/release-readiness.md](checklists/release-readiness.md) |
 | §19.9 | [checklists/operations.md](checklists/operations.md) |
 | §19.10 | [checklists/agent-self-check.md](checklists/agent-self-check.md) |
+| §21.1 | [standards/ai-ml/model-lifecycle.md](standards/ai-ml/model-lifecycle.md) |
+| §21.2 | [standards/ai-ml/model-lifecycle.md](standards/ai-ml/model-lifecycle.md) |
+| §21.3 | [standards/ai-ml/model-lifecycle.md](standards/ai-ml/model-lifecycle.md) |
+| §21.4 | [standards/ai-ml/model-lifecycle.md](standards/ai-ml/model-lifecycle.md) |
+| §21.5 | [standards/ai-ml/evaluation.md](standards/ai-ml/evaluation.md) |
+| §21.6 | [standards/ai-ml/evaluation.md](standards/ai-ml/evaluation.md) |
+| §21.7 | [standards/ai-ml/evaluation.md](standards/ai-ml/evaluation.md) |
 
 ## Non-numbered sections and generated artifacts
 
@@ -129,6 +136,6 @@ This index maps detected numbered sections in the original manual to generated f
 | Appendix A | [agents/boot-sequence.md](agents/boot-sequence.md) |
 | Appendix B | [workflow/worked-example-new-endpoint.md](workflow/worked-example-new-endpoint.md) |
 
-Skill categories 1–23 under Part 5 are split into `skills/01-*.md` through
-`skills/23-*.md`; see [skills/README.md](skills/README.md) and
+Skill categories 1–26 under Part 5 are split into `skills/01-*.md` through
+`skills/26-*.md`; see [skills/README.md](skills/README.md) and
 [skills/role-minimums.md](skills/role-minimums.md).

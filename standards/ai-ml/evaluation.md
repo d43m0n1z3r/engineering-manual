@@ -1,4 +1,4 @@
-## 16.5 AI/ML evaluation standard
+## 21.5 AI/ML evaluation standard
 
 Evaluating AI/ML systems is different from testing code: outputs are
 probabilistic, so "the test passed" cannot mean "the model is correct."
@@ -39,7 +39,7 @@ This standard defines how evaluation evidence is produced.
   language, input length, edge cases) — aggregate scores hide the
   failures that matter.
 
-## 16.6 Production readiness for ML systems
+## 21.6 Production readiness for ML systems
 
 Adapted from Google's ML Test Score and Rules of ML. Before a model-backed
 feature passes its release gate, the following must have evidence:
@@ -53,7 +53,7 @@ feature passes its release gate, the following must have evidence:
 | Monitoring | Quality/drift metrics defined with alert thresholds; owner assigned |
 | Debt | ML-specific technical debt (hidden feedback loops, undeclared consumers, boundary erosion) logged in `RISKS.md` |
 
-## 16.7 Quantitative defaults (guidance, adjustable by risk)
+## 21.7 Quantitative defaults (guidance, adjustable by risk)
 
 | Metric | Default threshold |
 |---|---|

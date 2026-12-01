@@ -35,8 +35,8 @@ PHASES = {
     "P02": (
         "workflow/phases/02-architecture",
         "software-architect",
-        ["software-architect", "security-engineer", "database-engineer", "devops-engineer", "technical-reviewer"],
-        [7, 8, 9, 12, 14, 19],
+        ["software-architect", "security-engineer", "database-engineer", "devops-engineer", "ai-ml-engineer", "technical-reviewer"],
+        [7, 8, 9, 12, 14, 19, 24, 25],
     ),
     "P03": (
         "workflow/phases/03-ui-ux-frontend",
@@ -47,32 +47,32 @@ PHASES = {
     "P04": (
         "workflow/phases/04-backend-api",
         "backend-developer",
-        ["backend-developer", "security-engineer", "database-engineer", "qa-engineer", "technical-reviewer"],
-        [2, 3, 4, 6, 8, 14, 19, 22],
+        ["backend-developer", "security-engineer", "database-engineer", "ai-ml-engineer", "qa-engineer", "technical-reviewer"],
+        [2, 3, 4, 6, 8, 14, 19, 22, 25, 26],
     ),
     "P05": (
         "workflow/phases/05-database",
         "database-engineer",
-        ["database-engineer", "backend-developer", "security-engineer", "devops-engineer"],
-        [7, 12, 14, 19, 22],
+        ["database-engineer", "backend-developer", "security-engineer", "ai-ml-engineer", "devops-engineer"],
+        [7, 12, 14, 19, 22, 24],
     ),
     "P06": (
         "workflow/phases/06-security",
         "security-engineer",
         ["security-engineer", "penetration-tester", "devops-engineer", "technical-reviewer"],
-        [11, 14, 15, 16, 17, 18, 19, 20],
+        [11, 14, 15, 16, 17, 18, 19, 20, 26],
     ),
     "P07": (
         "workflow/phases/07-testing-qa",
         "qa-engineer",
-        ["qa-engineer", "frontend-developer", "backend-developer", "database-engineer", "security-engineer", "devops-engineer"],
-        [4, 21, 22],
+        ["qa-engineer", "ai-ml-engineer", "frontend-developer", "backend-developer", "database-engineer", "security-engineer", "devops-engineer"],
+        [4, 21, 22, 25],
     ),
     "P08": (
         "workflow/phases/08-devops-cicd",
         "devops-engineer",
-        ["devops-engineer", "security-engineer", "software-architect", "technical-reviewer"],
-        [10, 11, 12, 13, 19, 20],
+        ["devops-engineer", "security-engineer", "software-architect", "ai-ml-engineer", "technical-reviewer"],
+        [10, 11, 12, 13, 19, 20, 26],
     ),
     "P09": (
         "workflow/phases/09-release",
