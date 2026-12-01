@@ -5,12 +5,12 @@
     "name": "Engineering Manual maintainers"
   },
   "description": "The Engineering Manual — an operational SOP for AI agents and human engineers covering the full software delivery lifecycle.",
-  "version": "1.5.0",
+  "version": "2.2.0",
   "plugins": [
     {
       "name": "engineering-manual",
       "source": "./",
-      "description": "em-* skills (em-sdlc, em-kickoff, em-task, em-gate, em-security, em-fast-track) plus the managed AGENTS.md governance block. For full functionality run scripts/init_project.py --with-skills in the target project."
+      "description": "em-* skills (em-setup bootstrap, em-sdlc, em-kickoff, em-task, em-gate, em-security, em-fast-track, em-code-review, em-supply-chain, em-incident-response, em-data-model) plus the managed AGENTS.md governance block. For full functionality run scripts/init_project.py --with-skills in the target project."
     }
   ]
 }

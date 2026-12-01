@@ -11,6 +11,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-01
+
+### Added
+
+- **`em-setup` skill** (`.devin/skills/em-setup/`): one-shot EM bootstrap —
+  detects greenfield vs. brownfield (implementation signals), selects
+  `--profile`/`--adopt`/`--with-graphify` flags, runs `init_project.py`,
+  and hands off to `em-kickoff`. Refresh mode verifies an existing ledger
+  instead of re-scaffolding. Auto-installed by `init_project.py` like all
+  `em-*` skills; documented in QUICKSTART, PROMPTS, and USAGE.
+- **Plugin manifests synced** to v2.2.0 / 109 task cards (were stale at
+  1.5.0 / 108) in `.claude-plugin/plugin.json` and `marketplace.json`.
+- Eval scenario `em-setup-skill`.
+
 ## [2.2.0] - 2026-12-01
 
 ### Added

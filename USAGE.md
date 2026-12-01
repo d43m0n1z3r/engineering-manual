@@ -97,6 +97,7 @@ and invoked the same way — what differs is provenance and authority.
 
 | Skill | Invoke when |
 |---|---|
+| `em-setup` | Bootstrapping EM into a project — detects greenfield/brownfield, runs `init_project.py`, hands off to `em-kickoff` |
 | `em-kickoff` | Project start, G0 dossier |
 | `em-sdlc` | Routing/orchestration questions across phases |
 | `em-task` | Executing any task card end-to-end |

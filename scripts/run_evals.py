@@ -189,6 +189,26 @@ def s_skill_registry():
               and "em-*` skills govern" in md)
 
 
+def s_em_setup_skill():
+    src = ROOT / ".devin" / "skills" / "em-setup" / "SKILL.md"
+    check("em-setup-exists", src.exists())
+    text = src.read_text() if src.exists() else ""
+    check("em-setup-frontmatter",
+          "name: em-setup" in text and "allowed-tools:" in text)
+    check("em-setup-routing-description",
+          "set up" in text.split("description:", 1)[-1][:200].lower()
+          or "bootstrap" in text.lower())
+
+    # auto-discovered and installed like other em-* skills
+    td = tempfile.TemporaryDirectory()
+    proj = Path(td.name) / "proj"
+    res = run("init_project.py", str(proj), "--with-skills", "--harnesses", "devin")
+    with td:
+        check("em-setup-installs",
+              res.returncode == 0
+              and (proj / ".devin/skills/em-setup/SKILL.md").exists())
+
+
 def s_adoption_baseline():
     # --adopt seeds BASELINE.md and marks STATE.md for X-KICKOFF-T05
     td = tempfile.TemporaryDirectory()
@@ -239,6 +259,7 @@ SCENARIOS = [
     ("agents-md-idempotent", s_agents_md_idempotent),
     ("skill-registry", s_skill_registry),
     ("adoption-baseline", s_adoption_baseline),
+    ("em-setup-skill", s_em_setup_skill),
     ("tool-guard", s_tool_guard_blocks),
 ]
 

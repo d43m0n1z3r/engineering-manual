@@ -25,6 +25,7 @@ Covered scenarios:
 | `agents-md-idempotent` | The managed `AGENTS.md` block preserves user content and never duplicates |
 | `skill-registry` | `contrib/skills` registry validates; `--profile minimal` installs no contrib skills; `standard` installs approved skills without VETTING.md |
 | `adoption-baseline` | `--adopt` seeds `BASELINE.md` + STATE.md marker (idempotent); X-KICKOFF-T05 registered; adoption checklist in recordable format; USAGE.md documents brownfield adoption |
+| `em-setup-skill` | `em-setup` SKILL.md exists with valid frontmatter/routing description and auto-installs into project harness dirs like other `em-*` skills |
 | `tool-guard` | Secrets/destructive ops are blocked in generic and Claude Code formats; clean calls allowed |
 
 These evals verify the *machinery*. They cannot prove an agent follows the

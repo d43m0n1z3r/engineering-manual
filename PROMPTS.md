@@ -8,6 +8,12 @@ the engineering-manual checkout path if it isn't the working directory.
 The three scenarios differ only in **where the project is in its life** —
 the manual, skills, ledger, and gates are the same.
 
+> **Shortcut:** on skill-capable agents, invoke the `em-setup` skill
+> (*"set up the Engineering Manual for this project"*) — it detects the
+> lifecycle stage and runs the right installer flags for you, then hands
+> off to `em-kickoff`. The explicit prompts below remain useful for
+> non-skill harnesses and when you want to control each step.
+
 ---
 
 ## Scenario A — New / greenfield project

@@ -32,10 +32,16 @@ Pick a subset with `--harnesses agents,claude`, skip the instruction files
 with `--no-agent-instructions`, or install instructions only with
 `--with-agent-instructions`.
 
-### Alternative: skills CLI / plugin
+### Alternative: em-setup skill / skills CLI / plugin
 
-If you don't want to run the installer, the `em-*` skills are standard
-`SKILL.md` files:
+On skill-capable agents, the `em-setup` skill bootstraps a project in one
+invocation — it detects greenfield vs. brownfield, picks flags
+(`--adopt`, `--profile`, `--with-graphify`), runs `init_project.py`, and
+hands off to `em-kickoff`. Invoke it with *"set up the Engineering Manual
+for this project."*
+
+If you don't want to run the installer manually, the `em-*` skills are
+standard `SKILL.md` files:
 
 ```bash
 npx skills add <owner>/engineering-manual          # browse and pick
