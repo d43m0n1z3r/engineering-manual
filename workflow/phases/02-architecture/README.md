@@ -2,8 +2,10 @@
 
 **Purpose and why.** Architecture determines whether quality attributes are achievable. Threat modeling at this stage costs a fraction of retrofitting security. The aim is the *simplest architecture that meets the quantified NFRs*.
 
-**Roles.** Software Architect (lead), Security Engineer, Database Engineer, DevOps Engineer, Technical Reviewer.
-**Skills.** [Cat 9](../../../skills/09-system-design-and-architecture.md), [Cat 8](../../../skills/08-api-and-integration-engineering.md), [Cat 7](../../../skills/07-database-engineering.md), [Cat 12](../../../skills/12-cloud-and-infrastructure-engineering.md), [Cat 14](../../../skills/14-application-security.md), [Cat 19](../../../skills/19-cryptography-and-identity-management.md) (Part 5).
+**Roles.** Software Architect (lead), Security Engineer, Database Engineer, DevOps Engineer, AI/ML Engineer (model/LLM components), Technical Reviewer.
+**Skills.** [Cat 9](../../../skills/09-system-design-and-architecture.md), [Cat 8](../../../skills/08-api-and-integration-engineering.md), [Cat 7](../../../skills/07-database-engineering.md), [Cat 12](../../../skills/12-cloud-and-infrastructure-engineering.md), [Cat 14](../../../skills/14-application-security.md), [Cat 19](../../../skills/19-cryptography-and-identity-management.md), [Cat 24](../../../skills/24-ai-ml-engineering.md), [Cat 25](../../../skills/25-llm-application-engineering.md) (Part 5).
+
+**AI/ML work.** Model or LLM component selection is an architecture decision (ADR required); agentic designs extend the threat model per `skills/26-ai-security-and-governance.md` and `standards/ai-ml/model-lifecycle.md`.
 
 ### Tasks
 

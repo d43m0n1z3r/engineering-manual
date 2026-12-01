@@ -4,10 +4,10 @@
 > engineers that design, build, secure, test, deploy, and operate software.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.3.0-blue.svg)](manifest.json)
+[![Version](https://img.shields.io/badge/version-2.4.0-blue.svg)](manifest.json)
 [![Phases](https://img.shields.io/badge/SDLC%20phases-11-orange.svg)](workflow/phases/)
 [![Tasks](https://img.shields.io/badge/task%20cards-109-orange.svg)](TASKS.md)
-[![Roles](https://img.shields.io/badge/agent%20roles-12-purple.svg)](agents/roles/)
+[![Roles](https://img.shields.io/badge/agent%20roles-13-purple.svg)](agents/roles/)
 [![Gates](https://img.shields.io/badge/quality%20gates-G0--G10-red.svg)](workflow/gates/)
 [![Security](https://img.shields.io/badge/security-integrated-e11d48.svg)](workflow/phases/06-security/)
 [![Docs](https://img.shields.io/badge/format-Markdown-083fa1.svg)](#repository-layout)
@@ -27,7 +27,7 @@ The Engineering Manual fixes that. It turns software delivery into a
 - **109 task cards** are atomic work units with explicit inputs, outputs,
   validation, and failure handling.
 - **Gates (G0–G10)** are mandatory checkpoints — no gate, no progress.
-- **12 agent roles** are permission-scoped actors: orchestrator, architect,
+- **13 agent roles** are permission-scoped actors: orchestrator, architect,
   developers, QA, security engineer, penetration tester, and more.
 - **Evidence is the only currency of completion.** A task is not done until its
   evidence is recorded.
@@ -62,7 +62,7 @@ operations, and improvement.
 | `core/` | Non-negotiables, principles, data classifications, evidence standard, agentic engineering principles |
 | `workflow/` | SDLC phases, task cards, gates, state machine, kickoff, task registry |
 | `agents/` | Role cards, permission tiers, human authorities, agent threat model, execution protocol |
-| `skills/` | Competency taxonomy: 23 skill categories with proficiency levels |
+| `skills/` | Competency taxonomy: 26 skill categories with proficiency levels |
 | `standards/` | Testing, CI/CD, operations, documentation, improvement standards |
 | `tools/` | Technology selection procedure, landscape, and archetypes |
 | `templates/` | Template catalog: evidence, gate dossier, RoE, ADR, vulnerability, incident, PR, CCR |
@@ -73,7 +73,7 @@ operations, and improvement.
 | `evals/` | Eval documentation: deterministic process evals (`scripts/run_evals.py`) and behavioral eval guidance |
 | `.claude-plugin/` | Claude Code plugin manifest + marketplace entry (`skills` points at `.devin/skills/`) |
 | `.devin/skills/` | Canonical `em-*` skill sources (orchestrator, kickoff, task, gate, security, fast-track); `init_project.py --with-skills` installs them for `.agents/skills/` (Codex, Cursor, Cline, OpenCode, Zed, …), `.claude/skills/` (Claude Code), and `.devin/skills/` (Devin), plus a managed `AGENTS.md` block |
-| `agents/runtime/` | Portable system-prompt personas for the 12 agent roles |
+| `agents/runtime/` | Portable system-prompt personas for the 13 agent roles |
 | `.github/` | CI checks for this manual |
 | `source/` | The frozen original generation input, preserved for audit |
 

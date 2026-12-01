@@ -108,6 +108,7 @@ and invoked the same way — what differs is provenance and authority.
 | `em-code-review` | Diff/PR/commit review (P08-T01) |
 | `em-supply-chain` | Dependencies, SBOM, signing, CI hardening (P08-T07) |
 | `em-incident-response` | Live incidents under the IR plan (P06-T12/P10-T06) |
+| `em-aiml` | Model/LLM/agentic features — lifecycle, evals, model docs, AI risk (Cat 24–26) |
 
 `em-*` skills encode the manual's own procedures — they *are* the workflow.
 

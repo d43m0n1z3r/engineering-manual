@@ -11,6 +11,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-01
+
+### Added
+
+- **AI/ML competency categories** (`skills/24`–`26`):
+  `24-ai-ml-engineering.md` (data pipelines/lineage, training/eval
+  hygiene, model lifecycle, ML Test Score, hidden technical debt per
+  Sculley), `25-llm-application-engineering.md` (prompt/context
+  engineering, RAG, agent/tool-use design, LLM eval methodology —
+  error analysis → failure taxonomy → validated judges, model/provider
+  risk), `26-ai-security-and-governance.md` (OWASP LLM Top 10 +
+  agentic threats, MITRE ATLAS, NIST AI RMF, training-data privacy,
+  model supply chain).
+- **AI/ML Engineer role** (13th): catalogue row in
+  `agents/roles/README.md` (auto-generates the role card), runtime
+  persona in `agents/runtime/ai-ml-engineer.md`, minimums in
+  `skills/role-minimums.md` (Cat 24–26 + Cat 21 eval discipline).
+  Owns Model Card, eval suites/reports, AI risk register entries.
+- Counts updated: 26 skill categories, 13 roles (`check_manual.py`,
+  README badge/text, plugin manifest).
+- **AI/ML standards** (new PART 16, `standards/ai-ml/`):
+  `model-lifecycle.md` — lifecycle evidence table, pipeline-before-model,
+  versioned model artifacts, Model Card/Datasheet requirements, NIST AI
+  RMF → EM gate mapping, AI risk register fields; `evaluation.md` —
+  eval ladder (error analysis → failure taxonomy → code/human/LLM-judge
+  evaluators), mandatory judge validation, binary-over-scores rule,
+  held-out discipline, production-readiness checks (ML Test Score),
+  quantitative defaults.
+- **`checklists/ml-engineering.md`**: 24-item recordable checklist —
+  data/framing, training/eval evidence, deployment/ops, agentic features.
+- `manifest.json` `section_files` backfilled for all checklist/skill/
+  standards files added since 1.8.0 (now 143 entries).
+- **Phase wiring**: AI/ML Engineer added to Roles and Cat 24–26 added to
+  Skills lines in P02, P04, P05, P07, P08 READMEs; Cat 26 in P06; AI/ML
+  pointer notes added where model/LLM work lands.
+- **`em-aiml` skill** (`.devin/skills/em-aiml/`): Tier-0 router for
+  AI/ML work — lifecycle/eval standards pointers, role-minimum check,
+  eval-as-evidence rules, model supply-chain deferral to
+  `em-supply-chain`, security deferral to `em-security`. Listed in the
+  managed AGENTS.md block and USAGE.md skills table.
+
 ## [2.3.0] - 2026-12-01
 
 ### Added

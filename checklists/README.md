@@ -49,6 +49,7 @@ Every checklist uses the same recordable format:
 | [operations.md](operations.md) | Operational readiness and runbooks | DevOps / Operations |
 | [agent-self-check.md](agent-self-check.md) | Agent task self-check before review | Task executor |
 | [adoption-baseline.md](adoption-baseline.md) | Brownfield adoption baseline (X-KICKOFF-T05): inventory, inherited risks, evidence gaps | Engineering Authority / Security Engineer |
+| [ml-engineering.md](ml-engineering.md) | Model/LLM/agentic features: data, evals, deployment, monitoring, AI risk register | AI/ML Engineer / QA Engineer |
 | [definition-of-done.md](definition-of-done.md) | Task/gate completion | Reviewer / Orchestrator |
 | [agent-ecosystem.md](agent-ecosystem.md) | Agent skills, MCP servers, plugins, hooks, and tool egress | Security Engineer / Engineering Authority |
 | [gate-dossier.md](gate-dossier.md) | Gate evidence package completeness | Gate approval authority |

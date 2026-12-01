@@ -2,8 +2,10 @@
 
 **Purpose and why.** Tests are executable specifications and the safety net that makes change safe. Quality gates make "done" measurable.
 
-**Roles.** QA Engineer (lead), all developers (unit and component tests), Security Engineer, DevOps Engineer.
-**Skills.** [Cat 21](../../../skills/21-software-testing-and-quality-assurance.md), [Cat 22](../../../skills/22-performance-and-reliability-engineering.md), [Cat 4](../../../skills/04-software-engineering-principles.md).
+**Roles.** QA Engineer (lead), AI/ML Engineer (model eval suites), all developers (unit and component tests), Security Engineer, DevOps Engineer.
+**Skills.** [Cat 21](../../../skills/21-software-testing-and-quality-assurance.md), [Cat 22](../../../skills/22-performance-and-reliability-engineering.md), [Cat 4](../../../skills/04-software-engineering-principles.md), [Cat 25](../../../skills/25-llm-application-engineering.md).
+
+**AI/ML work.** Model and LLM eval suites follow `standards/ai-ml/evaluation.md` and `checklists/ml-engineering.md`; invoke the `em-aiml` skill.
 
 ### Tasks
 

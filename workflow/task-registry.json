@@ -1,5 +1,5 @@
 {
-  "version": "2.3.0",
+  "version": "2.4.0",
   "generated_by": "scripts/build_task_registry.py",
   "generated_from": "workflow/**/tasks/*.md plus curated orchestration metadata in this script",
   "semantics": {
@@ -103,6 +103,18 @@
     "23": {
       "file": "skills/23-technical-documentation-and-engineering-communication.md",
       "title": "23. Technical Documentation and Engineering Communication"
+    },
+    "24": {
+      "file": "skills/24-ai-ml-engineering.md",
+      "title": "24. AI/ML Engineering"
+    },
+    "25": {
+      "file": "skills/25-llm-application-engineering.md",
+      "title": "25. LLM Application Engineering"
+    },
+    "26": {
+      "file": "skills/26-ai-security-and-governance.md",
+      "title": "26. AI Security and Governance"
     }
   },
   "gates": {

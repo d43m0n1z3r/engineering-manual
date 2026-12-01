@@ -48,14 +48,14 @@ def check_manifest() -> None:
 
 def check_counts() -> None:
     skills = list((ROOT / "skills").glob("[0-9][0-9]-*.md"))
-    if len(skills) != 23:
-        fail(f"expected 23 skill category files, found {len(skills)}")
+    if len(skills) != 26:
+        fail(f"expected 26 skill category files, found {len(skills)}")
     tasks = list(ROOT.glob("workflow/**/tasks/*.md"))
     if len(tasks) != 109:
         fail(f"expected 109 task cards, found {len(tasks)}")
     roles = [p for p in (ROOT / "agents" / "roles").glob("*.md") if p.name != "README.md"]
-    if len(roles) != 12:
-        fail(f"expected 12 role cards, found {len(roles)}")
+    if len(roles) != 13:
+        fail(f"expected 13 role cards, found {len(roles)}")
 
 
 def check_links() -> None:

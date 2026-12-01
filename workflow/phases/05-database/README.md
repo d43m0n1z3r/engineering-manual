@@ -2,8 +2,8 @@
 
 **Purpose and why.** Data outlives code. Integrity, recoverability, and confidentiality of data are core obligations.
 
-**Roles.** Database Engineer (lead), Backend Developer, Security Engineer, DevOps Engineer.
-**Skills.** [Cat 7](../../../skills/07-database-engineering.md), [Cat 14](../../../skills/14-application-security.md), [Cat 19](../../../skills/19-cryptography-and-identity-management.md), [Cat 22](../../../skills/22-performance-and-reliability-engineering.md), [Cat 12](../../../skills/12-cloud-and-infrastructure-engineering.md).
+**Roles.** Database Engineer (lead), Backend Developer, Security Engineer, AI/ML Engineer (training data pipelines), DevOps Engineer.
+**Skills.** [Cat 7](../../../skills/07-database-engineering.md), [Cat 14](../../../skills/14-application-security.md), [Cat 19](../../../skills/19-cryptography-and-identity-management.md), [Cat 22](../../../skills/22-performance-and-reliability-engineering.md), [Cat 12](../../../skills/12-cloud-and-infrastructure-engineering.md), [Cat 24](../../../skills/24-ai-ml-engineering.md).
 
 ### Tasks
 

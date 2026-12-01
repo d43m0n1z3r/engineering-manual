@@ -18,7 +18,7 @@
 
 > Column legend: **Description and knowledge** | **Practical competencies** | **Tools** | **Applied in** | **Level** | **Validation**
 
-The numbered files `01-*.md` through `23-*.md` contain the detailed skill tables.
+The numbered files `01-*.md` through `26-*.md` contain the detailed skill tables.
 Each row names the skill, required knowledge, practical competencies, example
 tools, phases where it applies, minimum level/classification, and validation
 method. Role minimums are summarized in [role-minimums.md](role-minimums.md).

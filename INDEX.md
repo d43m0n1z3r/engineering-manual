@@ -55,6 +55,7 @@ The [task index](TASKS.md) lists generated task cards.
 | Using EM end-to-end (lifecycle, skills, profiles) | [USAGE.md](USAGE.md) |
 | Copy-paste setup prompts (greenfield / mid / near-done) | [PROMPTS.md](PROMPTS.md) |
 | Adopting EM into an existing project | [USAGE.md — brownfield](USAGE.md#adopting-mid-project-brownfield), [X-KICKOFF-T05](workflow/kickoff/tasks/X-KICKOFF-T05.md), [adoption-baseline checklist](checklists/adoption-baseline.md), [BASELINE.md template](ledger-template/BASELINE.md) |
+| AI/ML work (models, LLM apps, evals) | Skill categories [24](skills/24-ai-ml-engineering.md)–[26](skills/26-ai-security-and-governance.md), [AI/ML Engineer role](agents/roles/ai-ml-engineer.md), [AI/ML standards](standards/ai-ml/model-lifecycle.md), [ml-engineering checklist](checklists/ml-engineering.md), [llm-security checklist](checklists/llm-security.md), [agentic engineering core](core/06-agentic-engineering.md) |
 | Process evals | [evals/README.md](evals/README.md), [run_evals.py](scripts/run_evals.py) |
 | Enforcement hooks | [tool_guard.py](scripts/hooks/tool_guard.py), [tooling governance](agents/tooling-governance.md#enforcement-hooks) |
 | Trivial/small changes | [Fast-track path](agents/protocol/12-fast-track.md) |

@@ -207,6 +207,8 @@ def s_em_setup_skill():
         check("em-setup-installs",
               res.returncode == 0
               and (proj / ".devin/skills/em-setup/SKILL.md").exists())
+        check("em-aiml-installs",
+              (proj / ".devin/skills/em-aiml/SKILL.md").exists())
 
 
 def s_adoption_baseline():

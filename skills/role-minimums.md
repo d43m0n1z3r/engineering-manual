@@ -15,6 +15,7 @@ Levels refer to the Part 5 proficiency scale. Entries name the skill category
 | Penetration Tester | Cat 15 web and API penetration testing L4; Cat 15 professional and ethical practice (RoE) L5; Cat 11 network security assessment L4; Cat 23 security reporting L4 |
 | DevOps Engineer | Cat 13 DevOps and platform engineering L4; Cat 12 cloud and IaC L4; Cat 10 Linux and containers L4; Cat 11 networking L3; Cat 20 supply-chain security L4; Cat 13 observability engineering L4 |
 | QA Engineer | Cat 21 test design and test automation L4; Cat 21 non-functional testing L4; Cat 14 security testing basics L3 |
+| AI/ML Engineer | Cat 24 ML engineering L4; Cat 25 LLM application engineering L4; Cat 26 AI security awareness L3; Cat 21 eval discipline L3 |
 | Technical Reviewer | Cat 4 software engineering principles L4; Cat 14 application security L3; Cat 23 technical writing L4; plus breadth L3 across the stack in use |
 
 ## Validation evidence

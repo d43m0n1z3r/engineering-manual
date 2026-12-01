@@ -3,7 +3,7 @@
   "name": "engineering-manual",
   "displayName": "Engineering Manual",
   "version": "2.2.0",
-  "description": "SOP for AI agents and human engineers: 11 SDLC phases, 109 task cards, gates G0-G10, 12 permission-scoped roles, evidence-based completion, RoE-governed security testing, em-* skills including em-setup bootstrap, and vetted contrib skills.",
+  "description": "SOP for AI agents and human engineers: 11 SDLC phases, 109 task cards, gates G0-G10, 13 permission-scoped roles, evidence-based completion, RoE-governed security testing, em-* skills including em-setup bootstrap, and vetted contrib skills.",
   "license": "MIT",
   "keywords": ["sdlc", "agent-skills", "governance", "security", "evidence"],
   "skills": ["./.devin/skills"]
