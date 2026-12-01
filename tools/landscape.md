@@ -43,3 +43,7 @@
 | MCP servers and tool integrations | Tool protocol servers | Official MCP servers, reviewed community servers | Spec | Least-privilege scopes, explicit egress, no secret passthrough. |
 | Model endpoints and gateways | LLM API access | Approved provider endpoints, self-hosted models, LLM gateways with guardrails | E (AI features) | Data classification before egress; versioned models; cost/rate budgets. |
 | Agent evals | Eval harnesses | scripts/run_evals.py (deterministic), promptfoo, LangSmith-class platforms | Rec (AI features) | Deterministic suite in CI; behavioral evals per evals/README.md. |
+| ML experiment tracking and model registry | Experiment trackers, registries | MLflow, Weights & Biases, DVC | Spec (trained-model projects) | Model + dataset + code versions pinned together; see standards/ai-ml/. |
+| Vector stores and retrieval | Embedding indexes, RAG infra | pgvector, Qdrant, Weaviate, managed vector DBs | Spec (RAG projects) | Tenant isolation and data classification apply to embedded documents. |
+| Model hubs and artifact sources | Model distribution | Hugging Face Hub, cloud model catalogs, internal registries | Spec | Vet like dependencies: pinned revisions, integrity checks, license review; no untrusted pickle loads. |
+| LLM observability | Tracing and monitoring | LangSmith-class tracing, OpenLLMetry, provider dashboards | Rec (AI features) | Trace content may contain user data — classify before enabling full-content logging. |

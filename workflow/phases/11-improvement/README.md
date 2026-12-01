@@ -2,8 +2,10 @@
 
 **Purpose and why.** Systems and threats change. Without structured learning, quality decays and risk accumulates.
 
-**Roles.** Project Analyst (lead), Software Architect, Security Engineer, DevOps Engineer, QA Engineer, Technical Reviewer.
-**Skills.** Continuous improvement measurement, architecture review, security reassessment, performance optimization, and technical communication (Part 5: [Cat 4](../../../skills/04-software-engineering-principles.md), [Cat 9](../../../skills/09-system-design-and-architecture.md), [Cat 14](../../../skills/14-application-security.md), [Cat 21](../../../skills/21-software-testing-and-quality-assurance.md), [Cat 22](../../../skills/22-performance-and-reliability-engineering.md), [Cat 23](../../../skills/23-technical-documentation-and-engineering-communication.md)).
+**Roles.** Project Analyst (lead), Software Architect, Security Engineer, DevOps Engineer, AI/ML Engineer (eval debt and model improvement), QA Engineer, Technical Reviewer.
+**Skills.** Continuous improvement measurement, architecture review, security reassessment, performance optimization, and technical communication (Part 5: [Cat 4](../../../skills/04-software-engineering-principles.md), [Cat 9](../../../skills/09-system-design-and-architecture.md), [Cat 14](../../../skills/14-application-security.md), [Cat 21](../../../skills/21-software-testing-and-quality-assurance.md), [Cat 22](../../../skills/22-performance-and-reliability-engineering.md), [Cat 23](../../../skills/23-technical-documentation-and-engineering-communication.md), [Cat 24](../../../skills/24-ai-ml-engineering.md), [Cat 25](../../../skills/25-llm-application-engineering.md)).
+
+**AI/ML work.** Eval-suite gaps, failure-taxonomy drift, and model technical debt feed the improvement loop per `standards/ai-ml/evaluation.md`.
 
 ### Tasks
 

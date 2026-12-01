@@ -11,6 +11,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-01
+
+### Added
+
+- **P09–P11 AI/ML wiring**: AI/ML Engineer added to Roles and Cat 24/25
+  added to Skills lines in release (eval evidence + Model Card required
+  for model releases), operations (model monitoring/deprecation per
+  lifecycle standard), and improvement (eval debt/failure-taxonomy
+  drift) READMEs; registry PHASES updated to match — the role now
+  appears in task `roles` across all 11 phases.
+- **`tools/landscape.md`**: ML tooling rows — experiment tracking/model
+  registries, vector stores/RAG, model hubs (vet like dependencies),
+  LLM observability (trace-content data classification).
+
 ## [2.4.1] - 2026-12-01
 
 ### Fixed

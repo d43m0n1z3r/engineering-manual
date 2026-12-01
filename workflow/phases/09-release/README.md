@@ -2,8 +2,10 @@
 
 **Purpose and why.** Releasing is the highest-risk routine activity. A disciplined, reversible release process with explicit approvals limits damage.
 
-**Roles.** DevOps Engineer (executor), Orchestrator, Technical Reviewer, Security Engineer, QA Engineer, **Human Release Authority (mandatory approver)**.
-**Skills.** Release engineering, deployment operations, security review, QA verification, and technical communication (Part 5: [Cat 12](../../../skills/12-cloud-and-infrastructure-engineering.md), [Cat 13](../../../skills/13-devops-and-platform-engineering.md), [Cat 14](../../../skills/14-application-security.md), [Cat 21](../../../skills/21-software-testing-and-quality-assurance.md), [Cat 23](../../../skills/23-technical-documentation-and-engineering-communication.md)).
+**Roles.** DevOps Engineer (executor), Orchestrator, Technical Reviewer, Security Engineer, QA Engineer, AI/ML Engineer (model release artifacts), **Human Release Authority (mandatory approver)**.
+**Skills.** Release engineering, deployment operations, security review, QA verification, and technical communication (Part 5: [Cat 12](../../../skills/12-cloud-and-infrastructure-engineering.md), [Cat 13](../../../skills/13-devops-and-platform-engineering.md), [Cat 14](../../../skills/14-application-security.md), [Cat 21](../../../skills/21-software-testing-and-quality-assurance.md), [Cat 23](../../../skills/23-technical-documentation-and-engineering-communication.md), [Cat 24](../../../skills/24-ai-ml-engineering.md), [Cat 25](../../../skills/25-llm-application-engineering.md)).
+
+**AI/ML work.** Model-backed releases require eval-suite evidence, a complete Model Card, and a tested rollback per `standards/ai-ml/` and `checklists/ml-engineering.md`.
 
 ### Tasks
 

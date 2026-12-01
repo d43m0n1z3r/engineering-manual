@@ -77,20 +77,20 @@ PHASES = {
     "P09": (
         "workflow/phases/09-release",
         "devops-engineer",
-        ["devops-engineer", "orchestrator", "technical-reviewer", "security-engineer", "qa-engineer"],
-        [12, 13, 14, 21, 23],
+        ["devops-engineer", "orchestrator", "technical-reviewer", "security-engineer", "qa-engineer", "ai-ml-engineer"],
+        [12, 13, 14, 21, 23, 24, 25],
     ),
     "P10": (
         "workflow/phases/10-operations",
         "devops-engineer",
-        ["devops-engineer", "security-engineer", "backend-developer", "database-engineer", "orchestrator"],
-        [10, 11, 12, 13, 17, 18, 20, 22, 23],
+        ["devops-engineer", "security-engineer", "backend-developer", "database-engineer", "ai-ml-engineer", "orchestrator"],
+        [10, 11, 12, 13, 17, 18, 20, 22, 23, 24],
     ),
     "P11": (
         "workflow/phases/11-improvement",
         "project-analyst",
-        ["project-analyst", "software-architect", "security-engineer", "devops-engineer", "qa-engineer", "technical-reviewer"],
-        [4, 9, 14, 21, 22, 23],
+        ["project-analyst", "software-architect", "security-engineer", "devops-engineer", "ai-ml-engineer", "qa-engineer", "technical-reviewer"],
+        [4, 9, 14, 21, 22, 23, 24, 25],
     ),
 }
 
